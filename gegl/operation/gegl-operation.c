@@ -548,10 +548,7 @@ gegl_operation_set_format (GeglOperation *self,
   g_return_if_fail (pad_name != NULL);
 
   pad = gegl_node_get_pad (self->node, pad_name);
-
-  g_return_if_fail (pad != NULL);
-
-  pad->format = format;
+  gegl_pad_set_format (pad, format);
 }
 
 const Babl *
@@ -569,7 +566,7 @@ gegl_operation_get_format (GeglOperation *self,
       pad->format == NULL)
     return gegl_babl_rgba_linear_float ();
 
-  return pad->format;
+  return gegl_pad_get_format (pad);
 }
 
 const gchar *
