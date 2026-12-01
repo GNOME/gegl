@@ -533,7 +533,7 @@ render_rectangle (GeglProcessor *processor)
 }
 
 
-static gint
+static inline gint
 rect_area (GeglRectangle *rectangle)
 {
   return rectangle->width * rectangle->height;
