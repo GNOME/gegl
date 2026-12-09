@@ -85,7 +85,7 @@ typedef void (*IirYoungBlur1dFunc) (gfloat           *buf,
                                     const gfloat     *iminus,
                                     const gfloat     *uplus,
                                     const gint        len,
-                                    const gint        components,
+                                    const gint        nc,
                                     GeglAbyssPolicy   policy);
 
 static const gfloat white[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
@@ -200,7 +200,7 @@ iir_young_blur_1D_y (gfloat        *buf,
                      const gfloat  *iminus,
                      const gfloat  *uplus,
                      const gint     len,
-                     const gint     components,
+                     const gint     nc,
                      GeglAbyssPolicy policy)
 {
   gint    i, j;
@@ -245,23 +245,23 @@ fix_right_boundary_yA (gdouble        *buf,
                        gdouble       (*m)[3],
                        const gfloat   *uplus)
 {
-  gdouble u[6] = { buf[-2] - uplus[0], buf[-1] - uplus[1],
-                   buf[-4] - uplus[0], buf[-3] - uplus[1],
-                   buf[-6] - uplus[0], buf[-5] - uplus[1] };
+#define NC 2
+
+  gdouble u[3 * NC] = { buf[-2] - uplus[0], buf[-1] - uplus[1],
+                        buf[-4] - uplus[0], buf[-3] - uplus[1],
+                        buf[-6] - uplus[0], buf[-5] - uplus[1] };
   gint    i, k;
 
   for (i = 0; i < 3; i++)
     {
-      gdouble tmp[2] = { 0.0, 0.0 };
+      gdouble tmp[NC] = { 0.0, 0.0 };
 
       for (k = 0; k < 3; k++)
-        {
-          tmp[0] += m[i][k] * u[k * 2 + 0];
-          tmp[1] += m[i][k] * u[k * 2 + 1];
-        }
+        for (gint c = 0; c < NC; c++)
+          tmp[c] += m[i][k] * u[k * NC + c];
 
-      buf[2 * i + 0] = tmp[0] + uplus[0];
-      buf[2 * i + 1] = tmp[1] + uplus[1];
+      for (gint c = 0; c < NC; c++)
+        buf[i * NC + c] = tmp[c] + uplus[c];
     }
 }
 
@@ -273,54 +273,53 @@ iir_young_blur_1D_yA (gfloat           *buf,
                       const gfloat     *iminus,
                       const gfloat     *uplus,
                       const gint        len,
-                      const gint        components,
+                      const gint        nc,
                       GeglAbyssPolicy   policy)
 {
   gint    i, j;
 
-  for (i = 0; i < 3; i++, tmp += 2)
-    {
-      tmp[0] = iminus[0];
-      tmp[1] = iminus[1];
-    }
+  for (i = 0; i < 3; i++, tmp += NC)
+    for (gint c = 0; c < NC; c++)
+      tmp[c] = iminus[c];
 
-  buf += 6;
+  buf += 3 * NC;
 
-  for (i = 3; i < 3 + len; i++, buf += 2, tmp += 2)
+  for (i = 3; i < 3 + len; i++, buf += NC, tmp += NC)
     {
-      tmp[0] = b[0] * buf[0];
-      tmp[1] = b[0] * buf[1];
+      for (gint c = 0; c < NC; c++)
+        tmp[c] = b[0] * buf[c];
 
       for (j = 1; j < 4; ++j)
         {
-          gint offset = -2 * j;
+          gint offset = -NC * j;
 
-          tmp[0] += b[j] * tmp[offset + 0];
-          tmp[1] += b[j] * tmp[offset + 1];
+          for (gint c = 0; c < NC; c++)
+            tmp[c] += b[j] * tmp[offset + c];
         }
     }
 
   fix_right_boundary_yA (tmp, m, uplus);
 
-  buf -= 2;
-  tmp -= 2;
+  buf -= NC;
+  tmp -= NC;
 
-  for (i = 3 + len - 1; 3 <= i; i--, buf -= 2, tmp -= 2)
+  for (i = 3 + len - 1; 3 <= i; i--, buf -= NC, tmp -= NC)
     {
-      tmp[0] *= b[0];
-      tmp[1] *= b[0];
+      for (gint c = 0; c < NC; c++)
+        tmp[c] *= b[0];
 
       for (j = 1; j < 4; ++j)
         {
-          gint offset = 2 * j;
-
-          tmp[0] += b[j] * tmp[offset + 0];
-          tmp[1] += b[j] * tmp[offset + 1];
+          gint offset = NC * j;
+          for (gint c = 0; c < NC; c++)
+            tmp[c] += b[j] * tmp[offset + c];
         }
 
-      buf[0] = tmp[0];
-      buf[1] = tmp[1];
+      for (gint c = 0; c < NC; c++)
+        buf[c] = tmp[c];
     }
+
+#undef NC
 }
 
 
@@ -362,51 +361,51 @@ iir_young_blur_1D_generic (gfloat           *buf,
                            const gfloat     *iminus,
                            const gfloat     *uplus,
                            const gint        len,
-                           const gint        components,
+                           const gint        nc,
                            GeglAbyssPolicy   policy)
 {
   gint    i, j, c;
-  for (i = 0; i < 3; i++, tmp += components)
+  for (i = 0; i < 3; i++, tmp += nc)
     {
-      for (c = 0; c < components; c++)
+      for (c = 0; c < nc; c++)
         tmp[c] = iminus[c];
     }
 
-  buf += 3 * components;
+  buf += 3 * nc;
 
-  for (i = 0; i < len; i++, buf += components, tmp += components)
+  for (i = 0; i < len; i++, buf += nc, tmp += nc)
     {
-      for (c = 0; c < components; c++)
+      for (c = 0; c < nc; c++)
         tmp[c] = b[0] * buf[c];
 
       for (j = 1; j < 4; ++j)
         {
-          gint offset = -components * j;
+          gint offset = -nc * j;
 
-          for (c = 0; c < components; c++)
+          for (c = 0; c < nc; c++)
             tmp[c] += b[j] * tmp[offset + c];
         }
     }
 
-  fix_right_boundary_generic (tmp, m, uplus, components);
+  fix_right_boundary_generic (tmp, m, uplus, nc);
 
-  buf -= components;
-  tmp -= components;
+  buf -= nc;
+  tmp -= nc;
 
-  for (i = 3 + len - 1; 3 <= i; i--, buf -= components, tmp -= components)
+  for (i = 3 + len - 1; 3 <= i; i--, buf -= nc, tmp -= nc)
     {
-      for (c = 0; c < components; c++)
+      for (c = 0; c < nc; c++)
         tmp[c] *= b[0];
 
       for (j = 1; j < 4; ++j)
         {
-          gint offset = components * j;
+          gint offset = nc * j;
 
-          for (c = 0; c < components; c++)
+          for (c = 0; c < nc; c++)
             tmp[c] += b[j] * tmp[offset + c];
         }
 
-      for (c = 0; c < components; c++)
+      for (c = 0; c < nc; c++)
         buf[c] = tmp[c];
     }
 }
@@ -416,25 +415,23 @@ fix_right_boundary_rgb (gdouble        *buf,
                         gdouble       (*m)[3],
                         const gfloat   *uplus)
 {
-  gdouble u[9] = { buf[-3] - uplus[0], buf[-2] - uplus[1], buf[-1] - uplus[2],
-                   buf[-6] - uplus[0], buf[-5] - uplus[1], buf[-4] - uplus[2],
-                   buf[-9] - uplus[0], buf[-8] - uplus[1], buf[-7] - uplus[2] };
+#define NC 3
+
+  gdouble u[3 * NC] = { buf[-3] - uplus[0], buf[-2] - uplus[1], buf[-1] - uplus[2],
+                        buf[-6] - uplus[0], buf[-5] - uplus[1], buf[-4] - uplus[2],
+                        buf[-9] - uplus[0], buf[-8] - uplus[1], buf[-7] - uplus[2] };
   gint    i, k;
 
   for (i = 0; i < 3; i++)
     {
-      gdouble tmp[3] = { 0.0, 0.0, 0.0 };
+      gdouble tmp[NC] = { 0.0, 0.0, 0.0 };
 
       for (k = 0; k < 3; k++)
-        {
-          tmp[0] += m[i][k] * u[k * 3 + 0];
-          tmp[1] += m[i][k] * u[k * 3 + 1];
-          tmp[2] += m[i][k] * u[k * 3 + 2];
-        }
+        for (gint c = 0; c < NC; c++)
+          tmp[c] += m[i][k] * u[k * NC + c];
 
-      buf[3 * i + 0] = tmp[0] + uplus[0];
-      buf[3 * i + 1] = tmp[1] + uplus[1];
-      buf[3 * i + 2] = tmp[2] + uplus[2];
+      for (gint c = 0; c < NC; c++)
+        buf[i * NC + c] = tmp[c] + uplus[c];
     }
 }
 
@@ -446,60 +443,54 @@ iir_young_blur_1D_rgb (gfloat           *buf,
                        const gfloat     *iminus,
                        const gfloat     *uplus,
                        const gint        len,
-                       const gint        components,
+                       const gint        nc,
                        GeglAbyssPolicy   policy)
 {
   gint    i, j;
 
-  for (i = 0; i < 3; i++, tmp += 3)
-    {
-      tmp[0] = iminus[0];
-      tmp[1] = iminus[1];
-      tmp[2] = iminus[2];
-    }
+  for (i = 0; i < 3; i++, tmp += NC)
+    for (gint c = 0; c < NC; c++)
+      tmp[c] = iminus[c];
 
-  buf += 9;
+  buf += 3 * NC;
 
-  for (i = 3; i < 3 + len; i++, buf += 3, tmp += 3)
+  for (i = 3; i < 3 + len; i++, buf += NC, tmp += NC)
     {
-      tmp[0] = b[0] * buf[0];
-      tmp[1] = b[0] * buf[1];
-      tmp[2] = b[0] * buf[2];
+      for (gint c = 0; c < NC; c++)
+        tmp[c] = b[0] * buf[c];
 
       for (j = 1; j < 4; ++j)
         {
-          gint offset = -3 * j;
+          gint offset = -NC * j;
 
-          tmp[0] += b[j] * tmp[offset + 0];
-          tmp[1] += b[j] * tmp[offset + 1];
-          tmp[2] += b[j] * tmp[offset + 2];
+          for (gint c = 0; c < NC; c++)
+            tmp[c] += b[j] * tmp[offset + c];
         }
     }
 
   fix_right_boundary_rgb (tmp, m, uplus);
 
-  buf -= 3;
-  tmp -= 3;
+  buf -= NC;
+  tmp -= NC;
 
-  for (i = 3 + len - 1; 3 <= i; i--, buf -= 3, tmp -= 3)
+  for (i = 3 + len - 1; 3 <= i; i--, buf -= NC, tmp -= NC)
     {
-      tmp[0] *= b[0];
-      tmp[1] *= b[0];
-      tmp[2] *= b[0];
+      for (gint c = 0; c < NC; c++)
+        tmp[c] *= b[0];
 
       for (j = 1; j < 4; ++j)
         {
-          gint offset = 3 * j;
+          gint offset = NC * j;
 
-          tmp[0] += b[j] * tmp[offset + 0];
-          tmp[1] += b[j] * tmp[offset + 1];
-          tmp[2] += b[j] * tmp[offset + 2];
+          for (gint c = 0; c < NC; c++)
+            tmp[c] += b[j] * tmp[offset + c];
         }
 
-      buf[0] = tmp[0];
-      buf[1] = tmp[1];
-      buf[2] = tmp[2];
+      for (gint c = 0; c < NC; c++)
+        buf[c] = tmp[c];
     }
+
+#undef NC
 }
 
 static inline void
@@ -507,27 +498,23 @@ fix_right_boundary_rgbA (gdouble        *buf,
                          gdouble       (*m)[3],
                          const gfloat   *uplus)
 {
-  gdouble u[12] = { buf[-4] - uplus[0], buf[-3] - uplus[1], buf[-2] - uplus[2], buf[-1] - uplus[3],
-                    buf[-8] - uplus[0], buf[-7] - uplus[1], buf[-6] - uplus[2], buf[-5] - uplus[3],
-                    buf[-12] - uplus[0], buf[-11] - uplus[1], buf[-10] - uplus[2], buf[-9] - uplus[3] };
+#define NC 4
+
+  gdouble u[3 * NC] = { buf[-4] - uplus[0], buf[-3] - uplus[1], buf[-2] - uplus[2], buf[-1] - uplus[3],
+                        buf[-8] - uplus[0], buf[-7] - uplus[1], buf[-6] - uplus[2], buf[-5] - uplus[3],
+                        buf[-12] - uplus[0], buf[-11] - uplus[1], buf[-10] - uplus[2], buf[-9] - uplus[3] };
   gint    i, k;
 
   for (i = 0; i < 3; i++)
     {
-      gdouble tmp[4] = { 0.0, 0.0, 0.0, 0.0 };
+      gdouble tmp[NC] = { 0.0, 0.0, 0.0, 0.0 };
 
       for (k = 0; k < 3; k++)
-        {
-          tmp[0] += m[i][k] * u[k * 4 + 0];
-          tmp[1] += m[i][k] * u[k * 4 + 1];
-          tmp[2] += m[i][k] * u[k * 4 + 2];
-          tmp[3] += m[i][k] * u[k * 4 + 3];
-        }
+        for (gint c = 0; c < NC; c++)
+          tmp[c] += m[i][k] * u[k * NC + c];
 
-      buf[4 * i + 0] = tmp[0] + uplus[0];
-      buf[4 * i + 1] = tmp[1] + uplus[1];
-      buf[4 * i + 2] = tmp[2] + uplus[2];
-      buf[4 * i + 3] = tmp[3] + uplus[3];
+      for (gint c = 0; c < NC; c++)
+        buf[i * NC + c] = tmp[c] + uplus[c];
     }
 }
 
@@ -539,66 +526,54 @@ iir_young_blur_1D_rgbA (gfloat           *buf,
                         const gfloat     *iminus,
                         const gfloat     *uplus,
                         const gint        len,
-                        const gint        components,
+                        const gint        nc,
                         GeglAbyssPolicy   policy)
 {
   gint     i, j;
 
-  for (i = 0; i < 3; i++, tmp += 4)
-    {
-      tmp[0] = iminus[0];
-      tmp[1] = iminus[1];
-      tmp[2] = iminus[2];
-      tmp[3] = iminus[3];
-    }
+  for (i = 0; i < 3; i++, tmp += NC)
+    for (gint c = 0; c < NC; c++)
+      tmp[c] = iminus[c];
 
-  buf += 12;
+  buf += 3 * NC;
 
-  for (i = 0; i < len; i++, buf += 4, tmp += 4)
+  for (i = 0; i < len; i++, buf += NC, tmp += NC)
     {
-      tmp[0] = b[0] * buf[0];
-      tmp[1] = b[0] * buf[1];
-      tmp[2] = b[0] * buf[2];
-      tmp[3] = b[0] * buf[3];
+      for (gint c = 0; c < NC; c++)
+        tmp[c] = b[0] * buf[c];
 
       for (j = 1; j < 4; ++j)
         {
-          gint offset = -4 * j;
+          gint offset = -NC * j;
 
-          tmp[0] += b[j] * tmp[offset + 0];
-          tmp[1] += b[j] * tmp[offset + 1];
-          tmp[2] += b[j] * tmp[offset + 2];
-          tmp[3] += b[j] * tmp[offset + 3];
+          for (gint c = 0; c < NC; c++)
+            tmp[c] += b[j] * tmp[offset + c];
         }
     }
 
   fix_right_boundary_rgbA (tmp, m, uplus);
 
-  buf -= 4;
-  tmp -= 4;
+  buf -= NC;
+  tmp -= NC;
 
-  for (i = 3 + len - 1; 3 <= i; i--, buf -= 4, tmp -= 4)
+  for (i = 3 + len - 1; 3 <= i; i--, buf -= NC, tmp -= NC)
     {
-      tmp[0] *= b[0];
-      tmp[1] *= b[0];
-      tmp[2] *= b[0];
-      tmp[3] *= b[0];
+      for (gint c = 0; c < NC; c++)
+       tmp[c] *= b[0];
 
       for (j = 1; j < 4; ++j)
         {
-          gint offset = 4 * j;
+          gint offset = NC * j;
 
-          tmp[0] += b[j] * tmp[offset + 0];
-          tmp[1] += b[j] * tmp[offset + 1];
-          tmp[2] += b[j] * tmp[offset + 2];
-          tmp[3] += b[j] * tmp[offset + 3];
+          for (gint c = 0; c < NC; c++)
+            tmp[c] += b[j] * tmp[offset + c];
         }
 
-      buf[0] = tmp[0];
-      buf[1] = tmp[1];
-      buf[2] = tmp[2];
-      buf[3] = tmp[3];
+      for (gint c = 0; c < NC; c++)
+        buf[c] = tmp[c];
     }
+
+#undef NC
 }
 
 static void
