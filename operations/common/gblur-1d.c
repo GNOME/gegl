@@ -88,10 +88,6 @@ typedef void (*IirYoungBlur1dFunc) (gfloat           *buf,
                                     const gint        nc,
                                     GeglAbyssPolicy   policy);
 
-static const gfloat white[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
-static const gfloat black[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-static const gfloat none[4]  = { 0.0f, 0.0f, 0.0f, 0.0f };
-
 static void
 iir_young_find_constants (gfloat   sigma,
                           gdouble *b,
@@ -133,42 +129,21 @@ iir_young_find_constants (gfloat   sigma,
   b[3] = a3;
 }
 
-static void
-get_boundaries (GeglAbyssPolicy   policy,
-                gfloat           *buf,
-                gint              len,
-                gint              nc,
-                const gfloat    **out_iminus,
-                const gfloat    **out_uplus)
+static inline void
+get_clamped_boundaries (gfloat  *buf,
+                        gint     len,
+                        gint     nc,
+                        gfloat **out_iminus,
+                        gfloat **out_uplus)
 {
-  const gfloat *iminus;
-  const gfloat *uplus;
-
-  switch (policy)
+  for (gint i = 0; i < 3; i++)
     {
-    case GEGL_ABYSS_CLAMP:
-    default:
-      iminus = &buf[nc * 3]; uplus = &buf[nc * (len + 2)];
-      break;
-
-    case GEGL_ABYSS_NONE:
-      iminus = uplus = &none[0];
-      break;
-
-    case GEGL_ABYSS_WHITE:
-      iminus = uplus = &white[0];
-      break;
-
-    case GEGL_ABYSS_BLACK:
-      iminus = uplus = &black[nc == 2 ? 2 : 0];
-      break;
+      for (gint c = 0; c < nc; c++)
+        {
+          (*out_iminus)[nc * i + c] = buf[nc * 3 + c];
+          (*out_uplus)[nc * i + c]  = buf[nc * (len + 2) + c];
+        }
     }
-
-  if (out_iminus != NULL)
-    *out_iminus = iminus;
-
-  if (out_uplus != NULL)
-    *out_uplus = uplus;
 }
 
 static inline void
@@ -176,8 +151,8 @@ fix_right_boundary_y (gdouble        *buf,
                       gdouble       (*m)[3],
                       const gfloat   *uplus)
 {
-  gdouble u[3] = { buf[-1] - uplus[0],
-                   buf[-2] - uplus[0],
+  gdouble u[3] = { buf[-1] - uplus[2],
+                   buf[-2] - uplus[1],
                    buf[-3] - uplus[0] };
   gint    i, k;
 
@@ -188,7 +163,7 @@ fix_right_boundary_y (gdouble        *buf,
       for (k = 0; k < 3; k++)
         tmp += m[i][k] * u[k];
 
-      buf[i] = tmp + uplus[0];
+      buf[i] = tmp + uplus[i];
     }
 }
 
@@ -206,7 +181,7 @@ iir_young_blur_1D_y (gfloat        *buf,
   gint    i, j;
 
   for (i = 0; i < 3; i++, tmp++)
-    tmp[0] = iminus[0];
+    tmp[i] = iminus[i];
 
   buf += 3;
 
@@ -247,8 +222,8 @@ fix_right_boundary_yA (gdouble        *buf,
 {
 #define NC 2
 
-  gdouble u[3 * NC] = { buf[-2] - uplus[0], buf[-1] - uplus[1],
-                        buf[-4] - uplus[0], buf[-3] - uplus[1],
+  gdouble u[3 * NC] = { buf[-2] - uplus[NC * 2], buf[-1] - uplus[NC * 2 + 1],
+                        buf[-4] - uplus[NC], buf[-3] - uplus[NC + 1],
                         buf[-6] - uplus[0], buf[-5] - uplus[1] };
   gint    i, k;
 
@@ -261,7 +236,7 @@ fix_right_boundary_yA (gdouble        *buf,
           tmp[c] += m[i][k] * u[k * NC + c];
 
       for (gint c = 0; c < NC; c++)
-        buf[i * NC + c] = tmp[c] + uplus[c];
+        buf[i * NC + c] = tmp[c] + uplus[i * NC + c];
     }
 }
 
@@ -280,7 +255,7 @@ iir_young_blur_1D_yA (gfloat           *buf,
 
   for (i = 0; i < 3; i++, tmp += NC)
     for (gint c = 0; c < NC; c++)
-      tmp[c] = iminus[c];
+      tmp[c] = iminus[i * NC + c];
 
   buf += 3 * NC;
 
@@ -335,7 +310,7 @@ fix_right_boundary_generic (gdouble        *buf,
 
   for (k = 0; k < 3; k++)
     for (c = 0; c < nc; c++)
-   u[k * nc + c] = buf[(-k-1)*nc+c] - uplus[c];
+      u[k * nc + c] = buf[(-k - 1) * nc + c] - uplus[3 * nc + (-k - 1) * nc + c];
 
   for (i = 0; i < 3; i++)
     {
@@ -349,7 +324,7 @@ fix_right_boundary_generic (gdouble        *buf,
         }
 
       for (c = 0; c < nc ; c++)
-        buf[nc * i + c] = tmp[c] + uplus[c];
+        buf[nc * i + c] = tmp[c] + uplus[nc * i + c];
     }
 }
 
@@ -368,7 +343,7 @@ iir_young_blur_1D_generic (gfloat           *buf,
   for (i = 0; i < 3; i++, tmp += nc)
     {
       for (c = 0; c < nc; c++)
-        tmp[c] = iminus[c];
+        tmp[c] = iminus[nc * i + c];
     }
 
   buf += 3 * nc;
@@ -417,8 +392,8 @@ fix_right_boundary_rgb (gdouble        *buf,
 {
 #define NC 3
 
-  gdouble u[3 * NC] = { buf[-3] - uplus[0], buf[-2] - uplus[1], buf[-1] - uplus[2],
-                        buf[-6] - uplus[0], buf[-5] - uplus[1], buf[-4] - uplus[2],
+  gdouble u[3 * NC] = { buf[-3] - uplus[NC * 2], buf[-2] - uplus[NC * 2 + 1], buf[-1] - uplus[NC * 2 + 2],
+                        buf[-6] - uplus[NC], buf[-5] - uplus[NC + 1], buf[-4] - uplus[NC + 2],
                         buf[-9] - uplus[0], buf[-8] - uplus[1], buf[-7] - uplus[2] };
   gint    i, k;
 
@@ -431,7 +406,7 @@ fix_right_boundary_rgb (gdouble        *buf,
           tmp[c] += m[i][k] * u[k * NC + c];
 
       for (gint c = 0; c < NC; c++)
-        buf[i * NC + c] = tmp[c] + uplus[c];
+        buf[i * NC + c] = tmp[c] + uplus[i * NC + c];
     }
 }
 
@@ -450,7 +425,7 @@ iir_young_blur_1D_rgb (gfloat           *buf,
 
   for (i = 0; i < 3; i++, tmp += NC)
     for (gint c = 0; c < NC; c++)
-      tmp[c] = iminus[c];
+      tmp[c] = iminus[i * NC + c];
 
   buf += 3 * NC;
 
@@ -500,8 +475,8 @@ fix_right_boundary_rgbA (gdouble        *buf,
 {
 #define NC 4
 
-  gdouble u[3 * NC] = { buf[-4] - uplus[0], buf[-3] - uplus[1], buf[-2] - uplus[2], buf[-1] - uplus[3],
-                        buf[-8] - uplus[0], buf[-7] - uplus[1], buf[-6] - uplus[2], buf[-5] - uplus[3],
+  gdouble u[3 * NC] = { buf[-4] - uplus[NC * 2], buf[-3] - uplus[NC * 2 + 1], buf[-2] - uplus[NC * 2 + 2], buf[-1] - uplus[NC * 2 + 3],
+                        buf[-8] - uplus[NC], buf[-7] - uplus[NC + 1], buf[-6] - uplus[NC + 2], buf[-5] - uplus[NC + 3],
                         buf[-12] - uplus[0], buf[-11] - uplus[1], buf[-10] - uplus[2], buf[-9] - uplus[3] };
   gint    i, k;
 
@@ -514,7 +489,7 @@ fix_right_boundary_rgbA (gdouble        *buf,
           tmp[c] += m[i][k] * u[k * NC + c];
 
       for (gint c = 0; c < NC; c++)
-        buf[i * NC + c] = tmp[c] + uplus[c];
+        buf[i * NC + c] = tmp[c] + uplus[i * NC + c];
     }
 }
 
@@ -533,7 +508,7 @@ iir_young_blur_1D_rgbA (gfloat           *buf,
 
   for (i = 0; i < 3; i++, tmp += NC)
     for (gint c = 0; c < NC; c++)
-      tmp[c] = iminus[c];
+      tmp[c] = iminus[i * NC + c];
 
   buf += 3 * NC;
 
@@ -587,26 +562,49 @@ iir_young_hor_blur (IirYoungBlur1dFunc   real_blur_1D,
                     const Babl          *format,
                     gint                 level)
 {
-  GeglRectangle  cur_row = *rect;
-  const gint     nc = babl_format_get_n_components (format);
-  gfloat        *row = g_new (gfloat, (3 + rect->width + 3) * nc);
-  gdouble       *tmp = g_new (gdouble, (3 + rect->width + 3) * nc);
-  gint           v;
+  GeglColor *abyss_color = NULL;
+  switch (policy)
+    {
+    case GEGL_ABYSS_NONE:
+      abyss_color = gegl_color_new ("none");
+      break;
+    case GEGL_ABYSS_BLACK:
+      abyss_color = gegl_color_new ("black");
+      break;
+    case GEGL_ABYSS_WHITE:
+      abyss_color = gegl_color_new ("white");
+      break;
+    default:
+      break;
+    }
 
+  const gint nc          = babl_format_get_n_components (format);
+  gfloat    *abyss_left  = g_newa (gfloat, 3 * nc);
+  gfloat    *abyss_right = g_newa (gfloat, 3 * nc);
+  if (abyss_color != NULL)
+    {
+      for (gint i = 0; i < 3; i++)
+        {
+          gegl_color_get_pixel (abyss_color, format, &abyss_left[i * nc]);
+          gegl_color_get_pixel (abyss_color, format, &abyss_right[i * nc]);
+        }
+    }
+
+  GeglRectangle cur_row = *rect;
   cur_row.height = 1;
 
-  for (v = 0; v < rect->height; v++)
+  gfloat  *row = g_new (gfloat, (3 + rect->width + 3) * nc);
+  gdouble *tmp = g_new (gdouble, (3 + rect->width + 3) * nc);
+  for (gint i = 0; i < rect->height; i++)
     {
-      const gfloat *iminus;
-      const gfloat *uplus;
-
-      cur_row.y = rect->y + v;
+      cur_row.y = rect->y + i;
 
       gegl_buffer_get (src, &cur_row, 1.0/(1<<level), format, &row[3 * nc],
                        GEGL_AUTO_ROWSTRIDE, GEGL_ABYSS_NONE);
 
-      get_boundaries (policy, row, rect->width, nc, &iminus, &uplus);
-      real_blur_1D (row, tmp, b, m, iminus, uplus, rect->width, nc, policy);
+      if (abyss_color == NULL)
+        get_clamped_boundaries (row, rect->width, nc, &abyss_left, &abyss_right);
+      real_blur_1D (row, tmp, b, m, abyss_left, abyss_right, rect->width, nc, policy);
 
       gegl_buffer_set (dst, &cur_row, level, format, &row[3 * nc],
                        GEGL_AUTO_ROWSTRIDE);
@@ -627,26 +625,49 @@ iir_young_ver_blur (IirYoungBlur1dFunc   real_blur_1D,
                     const Babl          *format,
                     gint                 level)
 {
-  GeglRectangle  cur_col = *rect;
-  const gint     nc = babl_format_get_n_components (format);
-  gfloat        *col = g_new (gfloat, (3 + rect->height + 3) * nc);
-  gdouble       *tmp = g_new (gdouble, (3 + rect->height + 3) * nc);
-  gint           i;
+  GeglColor *abyss_color = NULL;
+  switch (policy)
+    {
+    case GEGL_ABYSS_NONE:
+      abyss_color = gegl_color_new ("none");
+      break;
+    case GEGL_ABYSS_BLACK:
+      abyss_color = gegl_color_new ("black");
+      break;
+    case GEGL_ABYSS_WHITE:
+      abyss_color = gegl_color_new ("white");
+      break;
+    default:
+      break;
+    }
 
+  const gint nc           = babl_format_get_n_components (format);
+  gfloat    *abyss_top    = g_newa (gfloat, 3 * nc);
+  gfloat    *abyss_bottom = g_newa (gfloat, 3 * nc);
+  if (abyss_color != NULL)
+    {
+      for (gint i = 0; i < 3; i++)
+        {
+          gegl_color_get_pixel (abyss_color, format, &abyss_top[i * nc]);
+          gegl_color_get_pixel (abyss_color, format, &abyss_bottom[i * nc]);
+        }
+    }
+
+  GeglRectangle cur_col = *rect;
   cur_col.width = 1;
 
-  for (i = 0; i < rect->width; i++)
+  gfloat  *col = g_new (gfloat, (3 + rect->height + 3) * nc);
+  gdouble *tmp = g_new (gdouble, (3 + rect->height + 3) * nc);
+  for (gint i = 0; i < rect->width; i++)
     {
-      const gfloat *iminus;
-      const gfloat *uplus;
-
       cur_col.x = rect->x + i;
 
       gegl_buffer_get (src, &cur_col, 1.0/(1<<level), format, &col[3 * nc],
                        GEGL_AUTO_ROWSTRIDE, GEGL_ABYSS_NONE);
 
-      get_boundaries (policy, col, rect->height, nc, &iminus, &uplus);
-      real_blur_1D (col, tmp, b, m, iminus, uplus, rect->height, nc, policy);
+      if (abyss_color == NULL)
+        get_clamped_boundaries (col, rect->height, nc, &abyss_top, &abyss_bottom);
+      real_blur_1D (col, tmp, b, m, abyss_top, abyss_bottom, rect->height, nc, policy);
 
       gegl_buffer_set (dst, &cur_col, level, format, &col[3 * nc],
                        GEGL_AUTO_ROWSTRIDE);
