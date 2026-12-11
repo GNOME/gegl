@@ -127,366 +127,87 @@ iir_young_find_constants (gfloat   sigma,
   b[3] = a3;
 }
 
-static inline void
-fix_right_boundary_y (gfloat        *buf,
-                      gdouble       *tmp,
-                      gdouble       (*m)[3])
-{
-  gdouble u[3] = { tmp[-1] - buf[2],
-                   tmp[-2] - buf[1],
-                   tmp[-3] - buf[0] };
-
-  for (gint i = 0; i < 3; i++)
-    {
-      gdouble sum = 0.;
-
-      for (gint k = 0; k < 3; k++)
-        sum += m[i][k] * u[k];
-
-      tmp[i] = sum + buf[i];
-    }
-}
-
-static void
-iir_young_blur_1D_y (gfloat        *buf,
-                     gdouble       *tmp,
-                     const gdouble *b,
-                     gdouble      (*m)[3],
-                     const gint     len,
-                     const gint     nc)
-{
-  for (gint i = 0; i < 3; i++, buf++, tmp++)
-    tmp[i] = buf[i];
-
-  for (gint i = 3; i < 3 + len; i++, buf++, tmp++)
-    {
-      tmp[0] = b[0] * buf[0];
-
-      for (gint j = 1; j < 4; ++j)
-        {
-          gint offset = -1 * j;
-          tmp[0] += b[j] * tmp[offset + 0];
-        }
-    }
-
-  fix_right_boundary_y (buf, tmp, m);
-
-  buf--;
-  tmp--;
-
-  for (gint i = 3 + len - 1; 3 <= i; i--, buf--, tmp--)
-    {
-      tmp[0] *= b[0];
-
-      for (gint j = 1; j < 4; ++j)
-        {
-          gint offset = j;
-          tmp[0] += b[j] * tmp[offset + 0];
-        }
-
-      buf[0] = tmp[0];
-    }
-}
-
-static inline void
-fix_right_boundary_yA (gfloat        *buf,
-                       gdouble       *tmp,
-                       gdouble       (*m)[3])
-{
-#define NC 2
-
-  gdouble u[3 * NC] = { tmp[-2] - buf[NC * 2], tmp[-1] - buf[NC * 2 + 1],
-                        tmp[-4] - buf[NC], tmp[-3] - buf[NC + 1],
-                        tmp[-6] - buf[0], tmp[-5] - buf[1] };
-
-  for (gint i = 0; i < 3; i++)
-    {
-      gdouble sum[NC] = { 0.0, 0.0 };
-
-      for (gint k = 0; k < 3; k++)
-        for (gint c = 0; c < NC; c++)
-          sum[c] += m[i][k] * u[k * NC + c];
-
-      for (gint c = 0; c < NC; c++)
-        tmp[i * NC + c] = sum[c] + buf[i * NC + c];
-    }
-}
-
-static void
-iir_young_blur_1D_yA (gfloat           *buf,
-                      gdouble          *tmp,
-                      const gdouble    *b,
-                      gdouble         (*m)[3],
-                      const gint        len,
-                      const gint        nc)
-{
-  for (gint i = 0; i < 3; i++, buf += NC, tmp += NC)
-    for (gint c = 0; c < NC; c++)
-      tmp[c] = buf[c];
-
-  for (gint i = 3; i < 3 + len; i++, buf += NC, tmp += NC)
-    {
-      for (gint c = 0; c < NC; c++)
-        tmp[c] = b[0] * buf[c];
-
-      for (gint j = 1; j < 4; ++j)
-        {
-          gint offset = -NC * j;
-
-          for (gint c = 0; c < NC; c++)
-            tmp[c] += b[j] * tmp[offset + c];
-        }
-    }
-
-  fix_right_boundary_yA (buf, tmp, m);
-
-  buf -= NC;
-  tmp -= NC;
-
-  for (gint i = 3 + len - 1; 3 <= i; i--, buf -= NC, tmp -= NC)
-    {
-      for (gint c = 0; c < NC; c++)
-        tmp[c] *= b[0];
-
-      for (gint j = 1; j < 4; ++j)
-        {
-          gint offset = NC * j;
-          for (gint c = 0; c < NC; c++)
-            tmp[c] += b[j] * tmp[offset + c];
-        }
-
-      for (gint c = 0; c < NC; c++)
-        buf[c] = tmp[c];
-    }
-
-#undef NC
-}
-
-
-static inline void
-fix_right_boundary_generic (const gfloat   *buf,
-                            gdouble        *tmp,
-                            gdouble       (*m)[3],
-                            const gint      nc)
-{
-  gdouble *u   = g_newa (gdouble, nc * 3);
-  gdouble *sum = g_newa (gdouble, nc);
-
-  for (gint k = 0; k < 3; k++)
-    for (gint c = 0; c < nc; c++)
-      u[k * nc + c] = tmp[(-k - 1) * nc + c] - buf[3 * nc + (-k - 1) * nc + c];
-
-  for (gint i = 0; i < 3; i++)
-    {
-      for (gint c = 0; c < nc; c++)
-        sum[c] += m[i][0] * u[0 * nc + c];
-
-      for (gint k = 1; k < 3; k++)
-        for (gint c = 0; c < nc; c++)
-          sum[c] += m[i][k] * u[k * nc + c];
-
-      for (gint c = 0; c < nc; c++)
-        tmp[nc * i + c] = sum[c] + buf[nc * i + c];
-    }
-}
-
-static void
-iir_young_blur_1D_generic (gfloat           *buf,
-                           gdouble          *tmp,
-                           const gdouble    *b,
-                           gdouble         (*m)[3],
-                           const gint        len,
-                           const gint        nc)
-{
-  for (gint i = 0; i < 3; i++, buf += nc, tmp += nc)
-    for (gint c = 0; c < nc; c++)
-      tmp[c] = buf[c];
-
-  for (gint i = 3; i < 3 + len; i++, buf += nc, tmp += nc)
-    {
-      for (gint c = 0; c < nc; c++)
-        tmp[c] = b[0] * buf[c];
-
-      for (gint j = 1; j < 4; ++j)
-        {
-          gint offset = -nc * j;
-
-          for (gint c = 0; c < nc; c++)
-            tmp[c] += b[j] * tmp[offset + c];
-        }
-    }
-
-  fix_right_boundary_generic (buf, tmp, m, nc);
-
-  buf -= nc;
-  tmp -= nc;
-
-  for (gint i = 3 + len - 1; 3 <= i; i--, buf -= nc, tmp -= nc)
-    {
-      for (gint c = 0; c < nc; c++)
-        tmp[c] *= b[0];
-
-      for (gint j = 1; j < 4; ++j)
-        {
-          gint offset = nc * j;
-
-          for (gint c = 0; c < nc; c++)
-            tmp[c] += b[j] * tmp[offset + c];
-        }
-
-      for (gint c = 0; c < nc; c++)
-        buf[c] = tmp[c];
-    }
-}
-
-static inline void
-fix_right_boundary_rgb (gfloat        *buf,
-                        gdouble       *tmp,
-                        gdouble       (*m)[3])
-{
-#define NC 3
-  gdouble u[3 * NC] = { tmp[-3] - buf[NC * 2], tmp[-2] - buf[NC * 2 + 1], tmp[-1] - buf[NC * 2 + 2],
-                        tmp[-6] - buf[NC], tmp[-5] - buf[NC + 1], tmp[-4] - buf[NC + 2],
-                        tmp[-9] - buf[0], tmp[-8] - buf[1], tmp[-7] - buf[2] };
-
-  for (gint i = 0; i < 3; i++)
-    {
-      gdouble sum[NC] = { 0.0, 0.0, 0.0 };
-
-      for (gint k = 0; k < 3; k++)
-        for (gint c = 0; c < NC; c++)
-          sum[c] += m[i][k] * u[k * NC + c];
-
-      for (gint c = 0; c < NC; c++)
-        tmp[i * NC + c] = sum[c] + buf[i * NC + c];
-    }
-}
-
-static void
-iir_young_blur_1D_rgb (gfloat           *buf,
-                       gdouble          *tmp,
-                       const gdouble    *b,
-                       gdouble         (*m)[3],
-                       const gint        len,
-                       const gint        nc)
-{
-  for (gint i = 0; i < 3; i++, buf += NC, tmp += NC)
-    for (gint c = 0; c < NC; c++)
-      tmp[c] = buf[c];
-
-  for (gint i = 3; i < 3 + len; i++, buf += NC, tmp += NC)
-    {
-      for (gint c = 0; c < NC; c++)
-        tmp[c] = b[0] * buf[c];
-
-      for (gint j = 1; j < 4; ++j)
-        {
-          gint offset = -NC * j;
-
-          for (gint c = 0; c < NC; c++)
-            tmp[c] += b[j] * tmp[offset + c];
-        }
-    }
-
-  fix_right_boundary_rgb (buf, tmp, m);
-
-  buf -= NC;
-  tmp -= NC;
-
-  for (gint i = 3 + len - 1; 3 <= i; i--, buf -= NC, tmp -= NC)
-    {
-      for (gint c = 0; c < NC; c++)
-        tmp[c] *= b[0];
-
-      for (gint j = 1; j < 4; ++j)
-        {
-          gint offset = NC * j;
-
-          for (gint c = 0; c < NC; c++)
-            tmp[c] += b[j] * tmp[offset + c];
-        }
-
-      for (gint c = 0; c < NC; c++)
-        buf[c] = tmp[c];
-    }
-
-#undef NC
-}
-
-static inline void
-fix_right_boundary_rgbA (const gfloat *buf,
-                         gdouble      *tmp,
-                         const gdouble (*m)[3])
-{
-#define NC 4
-
-  gdouble u[3 * NC] = { tmp[-4] - buf[NC * 2], tmp[-3] - buf[NC * 2 + 1], tmp[-2] - buf[NC * 2 + 2], tmp[-1] - buf[NC * 2 + 3],
-                        tmp[-8] - buf[NC], tmp[-7] - buf[NC + 1], tmp[-6] - buf[NC + 2], tmp[-5] - buf[NC + 3],
-                        tmp[-12] - buf[0], tmp[-11] - buf[1], tmp[-10] - buf[2], tmp[-9] - buf[3] };
-
-  for (gint i = 0; i < 3; i++)
-    {
-      gdouble sum[NC] = { 0.0, 0.0, 0.0, 0.0 };
-
-      for (gint k = 0; k < 3; k++)
-        for (gint c = 0; c < NC; c++)
-          sum[c] += m[i][k] * u[k * NC + c];
-
-      for (gint c = 0; c < NC; c++)
-        tmp[i * NC + c] = sum[c] + buf[i * NC + c];
-    }
-}
-
-static void
-iir_young_blur_1D_rgbA (gfloat           *buf,
-                        gdouble          *tmp,
-                        const gdouble    *b,
-                        gdouble         (*m)[3],
-                        const gint        len,
-                        const gint        nc)
-{
-  for (gint i = 0; i < 3; i++, buf += NC, tmp += NC)
-    for (gint c = 0; c < NC; c++)
-      tmp[c] = buf[c];
-
-  for (gint i = 3; i < len + 3; i++, buf += NC, tmp += NC)
-    {
-      for (gint c = 0; c < NC; c++)
-        tmp[c] = b[0] * buf[c];
-
-      for (gint j = 1; j < 4; ++j)
-        {
-          gint offset = -NC * j;
-
-          for (gint c = 0; c < NC; c++)
-            tmp[c] += b[j] * tmp[offset + c];
-        }
-    }
-
-  fix_right_boundary_rgbA (buf, tmp, m);
-
-  buf -= NC;
-  tmp -= NC;
-
-  for (gint i = 3 + len - 1; 3 <= i; i--, buf -= NC, tmp -= NC)
-    {
-      for (gint c = 0; c < NC; c++)
-        tmp[c] *= b[0];
-
-      for (gint j = 1; j < 4; ++j)
-        {
-          gint offset = NC * j;
-
-          for (gint c = 0; c < NC; c++)
-            tmp[c] += b[j] * tmp[offset + c];
-        }
-
-      for (gint c = 0; c < NC; c++)
-        buf[c] = tmp[c];
-    }
-
-#undef NC
-}
+#define IIR_YOUNG_BLUR_1D(SUFFIX, NC)                                             \
+  static inline void                                                              \
+  fix_right_boundary_##SUFFIX (gfloat      *buf,                                  \
+                               gdouble     *tmp,                                  \
+                               gdouble    (*m)[3],                                \
+                               const gint   nc)                                   \
+  {                                                                               \
+    gdouble *u   = g_newa (gdouble, NC * 3);                                      \
+    gdouble *sum = g_newa (gdouble, NC);                                          \
+                                                                                  \
+    for (gint i = 0; i < 3; i++)                                                  \
+      for (gint c = 0; c < NC; c++)                                               \
+        u[i * NC + c] = tmp[(-i - 1) * NC + c] - buf[3 * NC + (-i - 1) * NC + c]; \
+                                                                                  \
+    for (gint i = 0; i < 3; i++)                                                  \
+      {                                                                           \
+        for (gint c = 0; c < NC; c++)                                             \
+          sum[c] = m[i][0] * u[0 * NC + c];                                       \
+                                                                                  \
+        for (gint j = 1; j < 3; j++)                                              \
+          for (gint c = 0; c < NC; c++)                                           \
+            sum[c] += m[i][j] * u[j * NC + c];                                    \
+                                                                                  \
+        for (gint c = 0; c < NC; c++)                                             \
+          tmp[i * NC + c] = sum[c] + buf[i * NC + c];                             \
+      }                                                                           \
+  }                                                                               \
+                                                                                  \
+  static void                                                                     \
+  iir_young_blur_1D_##SUFFIX (gfloat        *buf,                                 \
+                              gdouble       *tmp,                                 \
+                              const gdouble *b,                                   \
+                              gdouble (*m)[3],                                    \
+                              const gint len,                                     \
+                              const gint nc)                                      \
+  {                                                                               \
+    for (gint i = 0; i < 3; i++, buf += NC, tmp += NC)                            \
+      for (gint c = 0; c < NC; c++)                                               \
+        tmp[c] = buf[c];                                                          \
+                                                                                  \
+    for (gint i = 3; i < 3 + len; i++, buf += NC, tmp += NC)                      \
+      {                                                                           \
+        for (gint c = 0; c < NC; c++)                                             \
+          tmp[c] = b[0] * buf[c];                                                 \
+                                                                                  \
+        for (gint j = 1; j < 4; ++j)                                              \
+          {                                                                       \
+            gint offset = -NC * j;                                                \
+                                                                                  \
+            for (gint c = 0; c < NC; c++)                                         \
+              tmp[c] += b[j] * tmp[offset + c];                                   \
+          }                                                                       \
+      }                                                                           \
+                                                                                  \
+    fix_right_boundary_##SUFFIX (buf, tmp, m, NC);                                \
+                                                                                  \
+    buf -= NC;                                                                    \
+    tmp -= NC;                                                                    \
+                                                                                  \
+    for (gint i = 3 + len - 1; 3 <= i; i--, buf -= NC, tmp -= NC)                 \
+      {                                                                           \
+        for (gint c = 0; c < NC; c++)                                             \
+          tmp[c] *= b[0];                                                         \
+                                                                                  \
+        for (gint j = 1; j < 4; ++j)                                              \
+          {                                                                       \
+            gint offset = NC * j;                                                 \
+            for (gint c = 0; c < NC; c++)                                         \
+              tmp[c] += b[j] * tmp[offset + c];                                   \
+          }                                                                       \
+                                                                                  \
+        for (gint c = 0; c < NC; c++)                                             \
+          buf[c] = tmp[c];                                                        \
+      }                                                                           \
+  }
+
+IIR_YOUNG_BLUR_1D (one,     1);
+IIR_YOUNG_BLUR_1D (two,     2);
+IIR_YOUNG_BLUR_1D (three,   3);
+IIR_YOUNG_BLUR_1D (four,    4);
+IIR_YOUNG_BLUR_1D (generic, nc);
 
 static void
 iir_young_hor_blur (IirYoungBlur1dFunc   real_blur_1D,
@@ -683,7 +404,6 @@ fir_ver_blur (GeglBuffer          *src,
   gegl_free (out);
   gegl_free (col);
 }
-
 
 #include "opencl/gegl-cl.h"
 #include "gegl-buffer-cl-iterator.h"
@@ -916,7 +636,7 @@ gegl_gblur_1d_prepare (GeglOperation *operation)
   GeglProperties *o = GEGL_PROPERTIES (operation);
   const Babl *src_format = gegl_operation_get_source_format (operation, "input");
   const char *format     = "RaGaBaA float";
-  o->user_data = iir_young_blur_1D_rgbA;
+  o->user_data = iir_young_blur_1D_four;
 
   /*
    * FIXME: when the abyss policy is _NONE, the behavior at the edge
@@ -930,18 +650,18 @@ gegl_gblur_1d_prepare (GeglOperation *operation)
           babl_model_is (model, "R'G'B'"))
         {
           format = "RGB float";
-          o->user_data = iir_young_blur_1D_rgb;
+          o->user_data = iir_young_blur_1D_three;
         }
       else if (babl_model_is (model, "Y") || babl_model_is (model, "Y'"))
         {
           format = "Y float";
-          o->user_data = iir_young_blur_1D_y;
+          o->user_data = iir_young_blur_1D_one;
         }
       else if (babl_model_is (model, "YA") || babl_model_is (model, "Y'A") ||
                babl_model_is (model, "YaA") || babl_model_is (model, "Y'aA"))
         {
           format = "YaA float";
-          o->user_data = iir_young_blur_1D_yA;
+          o->user_data = iir_young_blur_1D_two;
         }
       else if (babl_model_is (model, "cmyk"))
         {
