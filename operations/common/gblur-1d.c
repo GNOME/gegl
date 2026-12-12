@@ -80,7 +80,6 @@ property_boolean (clip_extent, _("Clip to the input extent"), TRUE)
  **********************************************/
 
 typedef void (*IirYoungBlur1dFunc) (gfloat           *buf,
-                                    gdouble          *tmp,
                                     const gdouble    *b,
                                     gdouble         (*m)[3],
                                     const gint        len,
@@ -127,80 +126,70 @@ iir_young_find_constants (gfloat   sigma,
   b[3] = a3;
 }
 
-#define IIR_YOUNG_BLUR_1D(SUFFIX, NC)                                             \
-  static inline void                                                              \
-  fix_right_boundary_##SUFFIX (gfloat      *buf,                                  \
-                               gdouble     *tmp,                                  \
-                               gdouble    (*m)[3],                                \
-                               const gint   nc)                                   \
-  {                                                                               \
-    gdouble *u   = g_newa (gdouble, NC * 3);                                      \
-    gdouble *sum = g_newa (gdouble, NC);                                          \
-                                                                                  \
-    for (gint i = 0; i < 3; i++)                                                  \
-      for (gint c = 0; c < NC; c++)                                               \
-        u[i * NC + c] = tmp[(-i - 1) * NC + c] - buf[3 * NC + (-i - 1) * NC + c]; \
-                                                                                  \
-    for (gint i = 0; i < 3; i++)                                                  \
-      {                                                                           \
-        for (gint c = 0; c < NC; c++)                                             \
-          sum[c] = m[i][0] * u[0 * NC + c];                                       \
-                                                                                  \
-        for (gint j = 1; j < 3; j++)                                              \
-          for (gint c = 0; c < NC; c++)                                           \
-            sum[c] += m[i][j] * u[j * NC + c];                                    \
-                                                                                  \
-        for (gint c = 0; c < NC; c++)                                             \
-          tmp[i * NC + c] = sum[c] + buf[i * NC + c];                             \
-      }                                                                           \
-  }                                                                               \
-                                                                                  \
-  static void                                                                     \
-  iir_young_blur_1D_##SUFFIX (gfloat        *buf,                                 \
-                              gdouble       *tmp,                                 \
-                              const gdouble *b,                                   \
-                              gdouble (*m)[3],                                    \
-                              const gint len,                                     \
-                              const gint nc)                                      \
-  {                                                                               \
-    for (gint i = 0; i < 3; i++, buf += NC, tmp += NC)                            \
-      for (gint c = 0; c < NC; c++)                                               \
-        tmp[c] = buf[c];                                                          \
-                                                                                  \
-    for (gint i = 3; i < 3 + len; i++, buf += NC, tmp += NC)                      \
-      {                                                                           \
-        for (gint c = 0; c < NC; c++)                                             \
-          tmp[c] = b[0] * buf[c];                                                 \
-                                                                                  \
-        for (gint j = 1; j < 4; ++j)                                              \
-          {                                                                       \
-            gint offset = -NC * j;                                                \
-                                                                                  \
-            for (gint c = 0; c < NC; c++)                                         \
-              tmp[c] += b[j] * tmp[offset + c];                                   \
-          }                                                                       \
-      }                                                                           \
-                                                                                  \
-    fix_right_boundary_##SUFFIX (buf, tmp, m, NC);                                \
-                                                                                  \
-    buf -= NC;                                                                    \
-    tmp -= NC;                                                                    \
-                                                                                  \
-    for (gint i = 3 + len - 1; 3 <= i; i--, buf -= NC, tmp -= NC)                 \
-      {                                                                           \
-        for (gint c = 0; c < NC; c++)                                             \
-          tmp[c] *= b[0];                                                         \
-                                                                                  \
-        for (gint j = 1; j < 4; ++j)                                              \
-          {                                                                       \
-            gint offset = NC * j;                                                 \
-            for (gint c = 0; c < NC; c++)                                         \
-              tmp[c] += b[j] * tmp[offset + c];                                   \
-          }                                                                       \
-                                                                                  \
-        for (gint c = 0; c < NC; c++)                                             \
-          buf[c] = tmp[c];                                                        \
-      }                                                                           \
+#define IIR_YOUNG_BLUR_1D(SUFFIX, NC)                                               \
+  static inline void                                                                \
+  fix_right_boundary_##SUFFIX (gfloat      *buf,                                    \
+                               gdouble    (*m)[3],                                  \
+                               const gint   nc)                                     \
+  {                                                                                 \
+    gdouble *u   = g_newa (gdouble, NC * 3);                                        \
+    gdouble *sum = memset (g_newa (gdouble, NC * 3), 0, sizeof (gdouble) * NC * 3); \
+                                                                                    \
+    for (gint i = 0; i < 3; i++)                                                    \
+      for (gint c = 0; c < NC; c++)                                                 \
+        u[i * NC + c] = buf[(-i - 1) * NC + c] - buf[3 * NC + (-i - 1) * NC + c];   \
+                                                                                    \
+    for (gint i = 0; i < 3; i++)                                                    \
+      {                                                                             \
+        for (gint j = 0; j < 3; j++)                                                \
+          for (gint c = 0; c < NC; c++)                                             \
+            sum[i * NC + c] += m[i][j] * u[j * NC + c];                             \
+                                                                                    \
+        for (gint c = 0; c < NC; c++)                                               \
+          buf[i * NC + c] += sum[i * NC + c];                                       \
+      }                                                                             \
+  }                                                                                 \
+                                                                                    \
+  static void                                                                       \
+  iir_young_blur_1D_##SUFFIX (gfloat        *buf,                                   \
+                              const gdouble *b,                                     \
+                              gdouble (*m)[3],                                      \
+                              const gint len,                                       \
+                              const gint nc)                                        \
+  {                                                                                 \
+    buf += 3 * NC;                                                                  \
+                                                                                    \
+    for (gint i = 3; i < 3 + len; i++, buf += NC)                                   \
+      {                                                                             \
+        for (gint c = 0; c < NC; c++)                                               \
+          buf[c] *= b[0];                                                           \
+                                                                                    \
+        for (gint j = 1; j < 4; ++j)                                                \
+          {                                                                         \
+            gint offset = -NC * j;                                                  \
+                                                                                    \
+            for (gint c = 0; c < NC; c++)                                           \
+              buf[c] += b[j] * buf[offset + c];                                     \
+          }                                                                         \
+      }                                                                             \
+                                                                                    \
+    fix_right_boundary_##SUFFIX (buf, m, NC);                                       \
+                                                                                    \
+    buf -= NC;                                                                      \
+                                                                                    \
+    for (gint i = 3 + len - 1; 3 <= i; i--, buf -= NC)                              \
+      {                                                                             \
+        for (gint c = 0; c < NC; c++)                                               \
+          buf[c] *= b[0];                                                           \
+                                                                                    \
+        for (gint j = 1; j < 4; ++j)                                                \
+          {                                                                         \
+            gint offset = NC * j;                                                   \
+                                                                                    \
+            for (gint c = 0; c < NC; c++)                                           \
+              buf[c] += b[j] * buf[offset + c];                                     \
+          }                                                                         \
+      }                                                                             \
   }
 
 IIR_YOUNG_BLUR_1D (one,     1);
@@ -231,9 +220,7 @@ iir_young_hor_blur (IirYoungBlur1dFunc   real_blur_1D,
   write_row.height        = 1;
 
   const gint nc       = babl_format_get_n_components (format);
-  const gint row_size = read_row.width * nc;
-  gfloat    *row      = g_new (gfloat, row_size);
-  gdouble   *tmp      = g_new (gdouble, row_size);
+  gfloat    *row      = g_new (gfloat, read_row.width * nc);
   for (gint i = 0; i < rect->height; i++)
     {
       read_row.y  = rect->y + i;
@@ -242,13 +229,12 @@ iir_young_hor_blur (IirYoungBlur1dFunc   real_blur_1D,
       gegl_buffer_get (src, &read_row, 1.0/(1<<level), format, row,
                        GEGL_AUTO_ROWSTRIDE, policy);
 
-      real_blur_1D (row, tmp, b, m, rect->width, nc);
+      real_blur_1D (row, b, m, rect->width, nc);
 
       gegl_buffer_set (dst, &write_row, level, format, &row[3 * nc],
                        GEGL_AUTO_ROWSTRIDE);
     }
 
-  g_free (tmp);
   g_free (row);
 }
 
@@ -274,9 +260,7 @@ iir_young_ver_blur (IirYoungBlur1dFunc   real_blur_1D,
   write_col.width         = 1;
 
   const gint nc  = babl_format_get_n_components (format);
-  const gint col_size = read_col.height * nc;
-  gfloat    *col = g_new (gfloat, col_size);
-  gdouble   *tmp = g_new (gdouble, col_size);
+  gfloat    *col = g_new (gfloat, read_col.height * nc);
   for (gint i = 0; i < rect->width; i++)
     {
       read_col.x  = rect->x + i;
@@ -285,13 +269,12 @@ iir_young_ver_blur (IirYoungBlur1dFunc   real_blur_1D,
       gegl_buffer_get (src, &read_col, 1.0/(1<<level), format, col,
                        GEGL_AUTO_ROWSTRIDE, policy);
 
-      real_blur_1D (col, tmp, b, m, rect->height, nc);
+      real_blur_1D (col, b, m, rect->height, nc);
 
       gegl_buffer_set (dst, &write_col, level, format, &col[3 * nc],
                        GEGL_AUTO_ROWSTRIDE);
     }
 
-  g_free (tmp);
   g_free (col);
 }
 
