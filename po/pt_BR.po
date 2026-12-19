@@ -12,21 +12,22 @@
 # Vittor Paulo V. Costa <vittorpaulovc@gmail.com>, 2023.
 # Jhonata Fernandes <fjhonata14@gmail.com>, 2024.
 # Marcos Patrick <marcosgnr2002@yahoo.com.br>, 2026.
+# Pedro Lucas <pedrolucasdev644@gmail.com>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gegl master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gegl/issues/\n"
-"POT-Creation-Date: 2026-02-02 16:00+0000\n"
-"PO-Revision-Date: 2023-09-24 15:13-0300\n"
-"Last-Translator: Jhonata Fernandes <fjhonata14@gmail.com>\n"
+"POT-Creation-Date: 2026-11-24 16:53+0000\n"
+"PO-Revision-Date: 2026-12-18 18:47-0300\n"
+"Last-Translator: Pedro Lucas <pedrolucasdev644@gmail.com>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.3.2\n"
+"X-Generator: Poedit 3.10\n"
 
 #: bin/gegl.c:184
 #, c-format
@@ -175,7 +176,7 @@ msgstr ""
 "\n"
 "\n"
 
-#: bin/ui-core.c:4389 gegl/gegl-serialize.c:690
+#: bin/ui-core.c:4397 gegl/gegl-serialize.c:690
 #, c-format
 msgid "BablFormat \"%s\" does not exist."
 msgstr "O formato Babl “%s” não existe."
@@ -359,49 +360,49 @@ msgstr "Nunca"
 msgid "Always"
 msgstr "Sempre"
 
-#: gegl/gegl-init.c:427
+#: gegl/gegl-init.c:431
 msgid "Where GEGL stores its swap"
 msgstr "Onde a GEGL armazena seus arquivos de troca"
 
-#: gegl/gegl-init.c:432
+#: gegl/gegl-init.c:436
 msgid "Compression algorithm used for data stored in the swap"
 msgstr ""
 "Algoritmo de compressão utilizado para dados armazenados no arquivo de troca"
 
-#: gegl/gegl-init.c:437
+#: gegl/gegl-init.c:441
 msgid "How much memory to (approximately) use for caching imagery"
 msgstr "Quantidade de memória (aproximada) disponível para cache"
 
-#: gegl/gegl-init.c:442
+#: gegl/gegl-init.c:446
 msgid "Default size of tiles in GeglBuffers"
 msgstr "Tamanho padrão dos blocos no GeglBuffers"
 
-#: gegl/gegl-init.c:447
+#: gegl/gegl-init.c:451
 msgid "The count of pixels to compute simultaneously"
 msgstr "Quantidade de pixels para calcular simultaneamente"
 
-#: gegl/gegl-init.c:452
+#: gegl/gegl-init.c:456
 msgid ""
 "The quality of rendering, a value between 0.0 (fast) and 1.0 (reference)"
 msgstr ""
 "A qualidade de renderização, um valor entre 0.0 (rápido) e 1.0 (referência)"
 
-#: gegl/gegl-init.c:457
+#: gegl/gegl-init.c:461
 msgid "The number of concurrent processing threads to use"
 msgstr "Quantidade de linhas de processamento simultâneas para uso"
 
-#: gegl/gegl-init.c:462
+#: gegl/gegl-init.c:466
 msgid "Disable OpenCL"
 msgstr "Desabilitar OpenCL"
 
-#: gegl/gegl-init.c:474
+#: gegl/gegl-init.c:478
 msgid "Show GEGL Options"
 msgstr "Mostrar opções GEGL"
 
 #: gegl/gegl-serialize.c:227 gegl/gegl-serialize.c:231
 #, c-format
 msgid "%s does not have a pad called %s"
-msgstr ""
+msgstr "%s não tem um pad chamado %s"
 
 #: gegl/gegl-serialize.c:323
 #, c-format
@@ -470,7 +471,7 @@ msgstr "Pad de entrada secundário de buffer de imagem auxiliar."
 
 #: gegl/operation/gegl-operation-filter.c:95
 msgid "Input"
-msgstr ""
+msgstr "Entrada"
 
 #: operations/common/absolute.c:72
 msgid "Absolute"
@@ -666,7 +667,7 @@ msgid "Bump"
 msgstr "Relevo"
 
 #: operations/common/bevel.c:54
-msgid "Bevel Type"
+msgid "Bevel type"
 msgstr "Tipo de chanfro"
 
 #: operations/common/bevel.c:57
@@ -675,7 +676,7 @@ msgstr "A família de chanfro a ser usada"
 
 #: operations/common/bevel.c:61
 msgid "None (for use with GIMPs blending options)"
-msgstr ""
+msgstr "Nenhum (para usar com as opções de mesclagem do GIMP)"
 
 #: operations/common/bevel.c:63 operations/common/styles.c:202
 #: operations/common/styles.c:310 operations/common/styles.c:418
@@ -708,8 +709,8 @@ msgid "Add"
 msgstr "Adicionar"
 
 #: operations/common/bevel.c:76 operations/common-gpl3+/sinus.c:67
-msgid "Blend Mode"
-msgstr "Modo de mistura"
+msgid "Blend mode"
+msgstr "Modo de mesclagem"
 
 #: operations/common/bevel.c:79
 msgid ""
@@ -717,16 +718,22 @@ msgid ""
 "mode that allows users to extract the filters output as a light map which "
 "should be put on a layer above or be used with Gimp's blending options."
 msgstr ""
+"Que modo de mesclagem o chanfro e relevo terá. O Mapa de Luz é um modo de "
+"mesclagem que permite os usuários extrairem a saída dos filtros como um mapa "
+"de luz que deve ser posto em uma camada acima ou ser usado com as opções de "
+"mesclagem do GIMP."
 
 #: operations/common/bevel.c:81
-msgid "Distance Map Setting"
-msgstr ""
+msgid "Distance map setting"
+msgstr "Configuração do mapa de distância"
 
 #: operations/common/bevel.c:83
 msgid ""
 "Distance Map is unique to chamfer bevel and has three settings that alter "
 "the structure of the chamfer."
 msgstr ""
+"O Mapa de Distância é exclusivo do chanfro angulado e tem três opções que "
+"alteram a estrutura do chanfro."
 
 #: operations/common/bevel.c:86 operations/common/bloom.c:35
 #: operations/common/box-blur.c:25 operations/common/c2g.c:28
@@ -735,7 +742,7 @@ msgstr ""
 #: operations/common/stress.c:27 operations/common/unsharp-mask.c:24
 #: operations/common/vignette.c:40 operations/common/wavelet-blur-1d.c:28
 #: operations/common/wavelet-blur.c:27 operations/common-cxx/focus-blur.c:85
-#: operations/common-cxx/lens-blur.cc:27
+#: operations/common-cxx/lens-blur.cc:28
 #: operations/common-cxx/variable-blur.c:30
 #: operations/common-gpl3+/shadows-highlights.c:40
 #: operations/common-gpl3+/spiral.c:47 operations/common-gpl3+/supernova.c:44
@@ -748,7 +755,7 @@ msgstr "Raio"
 
 #: operations/common/bevel.c:91
 msgid "Radius of softening for making bump of the shape."
-msgstr ""
+msgstr "Raio da suavização para relevar o formago"
 
 #: operations/common/bevel.c:94 operations/common-gpl3+/bump-map.c:56
 #: operations/common-gpl3+/emboss.c:40
@@ -772,14 +779,16 @@ msgstr "Profundidade"
 #: operations/common/bevel.c:106
 msgid "Emboss depth - Brings out depth and detail of the bump bevel."
 msgstr ""
+"Profundidade da gravação em relevo - Revela profundidade e detalhe do "
+"chanfro em relevo."
 
 #: operations/common/bevel.c:110
-msgid "Light Angle"
+msgid "Light angle"
 msgstr "Ângulo da luz"
 
 #: operations/common/bevel.c:111
 msgid "Direction of a light source illuminating and shading the bevel."
-msgstr "Direção da fonte de luz que ilumina e sombreia o chanfro"
+msgstr "Direção da fonte de luz que ilumina e sombreia o chanfro."
 
 #: operations/common/bevel.c:294
 msgid "Bevel"
@@ -792,15 +801,19 @@ msgid ""
 "emboss covering a blur. Both bevels benefit from color filled alpha defined "
 "shapes."
 msgstr ""
+"Dois efeitos de chanfro em um lugar, Chanfrar - que simula a iluminação de "
+"bordas 3D chanfradas, e Relevar - que faz um efeito de inflação 3D aplicando "
+"um relevo cobrindo um desfoque. Os dois efeitos se beneficiam de formas "
+"definidas pelo canal alfa e preenchidas com cor."
 
 #: operations/common/bevel.c:298
 msgid "Bevel..."
-msgstr ""
+msgstr "Chanfro..."
 
 #: operations/common/bilateral-filter.c:26
 #: operations/common/domain-transform.c:29 operations/common/dropshadow.c:46
 #: operations/common/inner-glow.c:58 operations/common-cxx/focus-blur.c:45
-#: operations/common-cxx/lens-blur.cc:28
+#: operations/common-cxx/lens-blur.cc:29
 #: operations/common-gpl3+/gaussian-blur-selective.c:29
 #: operations/workshop/bilateral-filter-fast.c:43
 msgid "Blur radius"
@@ -1037,7 +1050,7 @@ msgstr ""
 #: operations/common-gpl3+/maze.c:42 operations/common-gpl3+/noise-solid.c:63
 #: operations/common-gpl3+/plasma.c:54 operations/common-gpl3+/sinus.c:75
 #: operations/common-gpl3+/spiral.c:86 operations/core/crop.c:35
-#: operations/external/svg-load.c:30 operations/external/text.c:61
+#: operations/external/svg-load.c:34 operations/external/text.c:61
 #: operations/external/v4l.c:28 operations/external/vector-stroke.c:30
 #: operations/workshop/external/line-profile.c:39
 #: operations/workshop/external/v4l2.c:26
@@ -1056,7 +1069,7 @@ msgstr "Largura horizontal das células em pixels"
 #: operations/common-gpl3+/engrave.c:31 operations/common-gpl3+/maze.c:50
 #: operations/common-gpl3+/noise-solid.c:71 operations/common-gpl3+/plasma.c:62
 #: operations/common-gpl3+/sinus.c:83 operations/common-gpl3+/spiral.c:94
-#: operations/core/crop.c:40 operations/external/svg-load.c:32
+#: operations/core/crop.c:40 operations/external/svg-load.c:36
 #: operations/external/text.c:63 operations/external/v4l.c:31
 #: operations/workshop/external/line-profile.c:41
 #: operations/workshop/external/v4l2.c:28
@@ -1070,7 +1083,9 @@ msgstr "Largura vertical das células em pixels"
 
 #: operations/common/checkerboard.c:42 operations/common/grid.c:38
 #: operations/common/mirrors.c:46 operations/common/pixelize.c:51
+#: operations/common-gpl3+/bayer-matrix.c:73
 #: operations/common-gpl3+/bump-map.c:62
+#: operations/common-gpl3+/linear-sinusoid.c:81
 #: operations/seamless-clone/seamless-clone.c:26
 #: operations/seamless-clone/seamless-clone-compose.c:25
 msgid "Offset X"
@@ -1082,7 +1097,9 @@ msgstr "Deslocamento horizontal (da origem) para o início da grade"
 
 #: operations/common/checkerboard.c:48 operations/common/grid.c:44
 #: operations/common/mirrors.c:52 operations/common/pixelize.c:58
+#: operations/common-gpl3+/bayer-matrix.c:80
 #: operations/common-gpl3+/bump-map.c:68
+#: operations/common-gpl3+/linear-sinusoid.c:88
 #: operations/seamless-clone/seamless-clone.c:32
 #: operations/seamless-clone/seamless-clone-compose.c:31
 msgid "Offset Y"
@@ -1130,7 +1147,7 @@ msgstr "Criar um padrão xadrez"
 #: operations/common/color.c:24 operations/common/color.c:87
 #: operations/common/color-overlay.c:26 operations/common/dropshadow.c:67
 #: operations/common/grid.c:64 operations/common/inner-glow.c:80
-#: operations/common/long-shadow.c:83 operations/common/rectangle.c:48
+#: operations/common/long-shadow.c:85 operations/common/rectangle.c:48
 #: operations/common/vignette.c:36 operations/common-gpl3+/color-to-alpha.c:29
 #: operations/common-gpl3+/supernova.c:60
 #: operations/common-gpl3+/tile-paper.c:31
@@ -1173,7 +1190,7 @@ msgstr "Saturação"
 
 #. FIXME: With a large angle, we lose AreaFilter's flavours
 #: operations/common/color-assimilation-grid.c:35
-#: operations/common/long-shadow.c:49 operations/common/motion-blur-linear.c:32
+#: operations/common/long-shadow.c:55 operations/common/motion-blur-linear.c:32
 #: operations/common/newsprint.c:158
 #: operations/common-gpl3+/linear-sinusoid.c:65
 #: operations/common-gpl3+/motion-blur-circular.c:51
@@ -1197,7 +1214,7 @@ msgid ""
 "color."
 msgstr ""
 "Torna a imagem em escala de cinza e sobrepõe uma grade supersaturada - "
-"atráves da assimilação de cor que  acontece no sistema visual humano, para "
+"através da assimilação de cor que  acontece no sistema visual humano, para "
 "algumas escalas de grade isso produz a ilusão de que as células da grade em "
 "escala de cinza também possuem cor própria."
 
@@ -1761,7 +1778,7 @@ msgid "Alpha channel"
 msgstr "Canal alfa"
 
 #: operations/common/convolution-matrix.c:64
-#: operations/common-cxx/distance-transform.cc:55
+#: operations/common-cxx/distance-transform.cc:56
 #: operations/workshop/connected-components.c:41
 msgid "Normalize"
 msgstr "Normalizar"
@@ -1821,20 +1838,20 @@ msgstr ""
 "dois desfoques gaussianos"
 
 #: operations/common/display.c:23 operations/external/sdl2-display.c:28
-#: operations/external/sdl-display.c:25
+#: operations/external/sdl3-display.c:28 operations/external/sdl-display.c:25
 msgid "Window title"
 msgstr "Título da janela"
 
 #: operations/common/display.c:24 operations/external/sdl2-display.c:29
-#: operations/external/sdl-display.c:26
+#: operations/external/sdl3-display.c:29 operations/external/sdl-display.c:26
 msgid "Title to be given to output window"
 msgstr "Título a ser dado à janela de saída"
 
-#: operations/common/display.c:142
+#: operations/common/display.c:141
 msgid "Display"
 msgstr "Mostrar"
 
-#: operations/common/display.c:144
+#: operations/common/display.c:143
 msgid "Display the input buffer in a window."
 msgstr "Mostra o buffer de entrada em uma janela."
 
@@ -1908,8 +1925,8 @@ msgstr ""
 "canal (cores e alfa). Diferentes métodos de reticulação podem ser "
 "especificados para compensar a aglomeração induzida pela quantização."
 
-#: operations/common/domain-transform.c:24 operations/external/jpg-save.c:28
-#: operations/external/webp-save.c:28
+#: operations/common/domain-transform.c:24 operations/external/jpg-save.c:34
+#: operations/external/webp-save.c:31
 msgid "Quality"
 msgstr "Qualidade"
 
@@ -2031,7 +2048,7 @@ msgstr "A cor da sombra (por padrão, 'black')"
 #.
 #: operations/common/dropshadow.c:74 operations/common/inner-glow.c:75
 #: operations/common/layer.c:33 operations/common/opacity.c:25
-#: operations/common/opacity.c:289 operations/external/vector-fill.c:29
+#: operations/common/opacity.c:294 operations/external/vector-fill.c:29
 #: operations/external/vector-stroke.c:34
 msgid "Opacity"
 msgstr "Opacidade"
@@ -2065,7 +2082,7 @@ msgid "Performs edge detection using a Gaussian derivative method"
 msgstr "Executa a detecção de borda usando um método Gaussiano derivativo"
 
 #: operations/common/edge-sobel.c:31
-msgid "Keep Sign"
+msgid "Keep sign"
 msgstr "Manter o sinal"
 
 #: operations/common/edge-sobel.c:32
@@ -2084,35 +2101,35 @@ msgstr "Detecção de borda Sobel"
 msgid "Specialized direction-dependent edge detection"
 msgstr "Detecção especializada de bordas dependente de direção"
 
-#: operations/common/exp-combine.c:25
+#: operations/common/exp-combine.c:28
 msgid "Exposure values"
 msgstr "Valores de exposição"
 
-#: operations/common/exp-combine.c:26
+#: operations/common/exp-combine.c:29
 msgid "Relative brightness of each exposure in EV"
 msgstr "Brilho relativo de cada exposição em valores de exposição (EV)"
 
-#: operations/common/exp-combine.c:28
+#: operations/common/exp-combine.c:31
 msgid "Discretization bits"
 msgstr "Bits de discretização"
 
-#: operations/common/exp-combine.c:29
+#: operations/common/exp-combine.c:32
 msgid "Log2 of source's discretization steps"
 msgstr "Log2 dos passos de discretização da referência"
 
-#: operations/common/exp-combine.c:32
+#: operations/common/exp-combine.c:35
 msgid "Weight sigma"
 msgstr "Sigma do peso"
 
-#: operations/common/exp-combine.c:33
+#: operations/common/exp-combine.c:36
 msgid "Weight distribution sigma controlling response contributions"
 msgstr "Sigma da distribuição de peso controlando as contribuições da resposta"
 
-#: operations/common/exp-combine.c:1270
+#: operations/common/exp-combine.c:1263
 msgid "Combine Exposures"
 msgstr "Combinar exposições"
 
-#: operations/common/exp-combine.c:1273
+#: operations/common/exp-combine.c:1266
 msgid "Combine multiple scene exposures into one high dynamic range image."
 msgstr ""
 "Combina exposições de múltiplas cenas em uma imagem de alto intervalo "
@@ -2272,18 +2289,18 @@ msgstr "Desfoque Gaussiano 1D"
 
 #: operations/common/gegl-buffer-load-op.c:24
 #: operations/common/gegl-buffer-save-op.c:24 operations/common/icc-load.c:24
-#: operations/common/icc-save.c:25 operations/common/magick-load.c:26
+#: operations/common/icc-save.c:27 operations/common/magick-load.c:26
 #: operations/common/open-buffer.c:25 operations/common/save.c:26
-#: operations/core/load.c:29 operations/external/exr-save.cc:24
+#: operations/core/load.c:36 operations/external/exr-save.cc:24
 #: operations/external/ff-load.c:30 operations/external/ff-save.c:30
-#: operations/external/gif-load.c:34 operations/external/jp2-load.c:25
-#: operations/external/jpg-load.c:24 operations/external/jpg-save.c:25
-#: operations/external/npy-save.c:31 operations/external/png-load.c:32
-#: operations/external/png-save.c:26 operations/external/ppm-load.c:25
+#: operations/external/gif-load.c:37 operations/external/jp2-load.c:28
+#: operations/external/jpg-load.c:34 operations/external/jpg-save.c:31
+#: operations/external/npy-save.c:35 operations/external/png-load.c:41
+#: operations/external/png-save.c:34 operations/external/ppm-load.c:31
 #: operations/external/ppm-save.c:25 operations/external/rgbe-load.c:26
-#: operations/external/rgbe-save.c:26 operations/external/svg-load.c:25
-#: operations/external/tiff-load.c:29 operations/external/tiff-save.c:25
-#: operations/external/webp-load.c:25 operations/external/webp-save.c:25
+#: operations/external/rgbe-save.c:26 operations/external/svg-load.c:29
+#: operations/external/tiff-load.c:36 operations/external/tiff-save.c:31
+#: operations/external/webp-load.c:28 operations/external/webp-save.c:28
 #: operations/workshop/external/gluas.c:37
 #: operations/workshop/rawbayer-load.c:25
 msgid "File"
@@ -2305,19 +2322,19 @@ msgstr "Caminho do arquivo de destino para gravar o GeglBuffer."
 msgid "GeglBuffer file writer."
 msgstr "Gravador de arquivo GeglBuffer."
 
-#: operations/common/gegl.c:72
+#: operations/common/gegl.c:73
 msgid "pipeline"
 msgstr "pipeline"
 
-#: operations/common/gegl.c:73
+#: operations/common/gegl.c:74
 msgid "[op [property=value] [property=value]] [[op] [property=value]"
 msgstr "[op [propriedade=valor] [propriedade=valor]] [[op] [propriedade=valor]"
 
-#: operations/common/gegl.c:76
+#: operations/common/gegl.c:77
 msgid "Eeeeeek"
 msgstr "Eeeeeita"
 
-#: operations/common/gegl.c:77
+#: operations/common/gegl.c:78
 msgid ""
 "There is a problem in the syntax or in the application of parsed property "
 "values. Things might mostly work nevertheless."
@@ -2325,11 +2342,11 @@ msgstr ""
 "Há um problema na sintaxe ou na aplicação dos valores de propriedades "
 "analisados. As coisas podem funcionar mesmo assim."
 
-#: operations/common/gegl.c:179
+#: operations/common/gegl.c:180
 msgid "GEGL graph"
 msgstr "Gráfico GEGL"
 
-#: operations/common/gegl.c:182
+#: operations/common/gegl.c:183
 msgid ""
 "Do a chain of operations, with key=value pairs after each operation name to "
 "set properties. And aux=[ source filter ] for specifying a chain with a "
@@ -2376,8 +2393,8 @@ msgid "Grid renderer"
 msgstr "Renderizador de grade"
 
 #: operations/common/high-pass.c:24
-msgid "Std. Dev."
-msgstr "Desv. Pad."
+msgid "Standard deviation"
+msgstr "Desvio padrão"
 
 #: operations/common/high-pass.c:31
 msgid "Contrast of high-pass"
@@ -2423,10 +2440,10 @@ msgstr "Matiz-Croma"
 msgid "Adjust LCH Hue, Chroma, and Lightness"
 msgstr "Ajustar Matiz, Croma e Luminosidade LCH"
 
-#: operations/common/icc-load.c:25 operations/external/gif-load.c:35
-#: operations/external/jp2-load.c:26 operations/external/jpg-load.c:25
-#: operations/external/svg-load.c:26 operations/external/tiff-load.c:30
-#: operations/external/webp-load.c:26
+#: operations/common/icc-load.c:25 operations/external/gif-load.c:38
+#: operations/external/jp2-load.c:29 operations/external/jpg-load.c:35
+#: operations/external/svg-load.c:30 operations/external/tiff-load.c:37
+#: operations/external/webp-load.c:29
 msgid "Path of file to load"
 msgstr "Caminho do arquivo a carregar"
 
@@ -2438,7 +2455,7 @@ msgstr "Carregador de arquivo ICC"
 msgid "ICC profile loader."
 msgstr "Carregador de perfil ICC."
 
-#: operations/common/icc-save.c:26
+#: operations/common/icc-save.c:28
 msgid "Target path and filename"
 msgstr "Caminho e nome do arquivo de destino"
 
@@ -2514,17 +2531,17 @@ msgstr "Modo de saída"
 msgid "Output Mode"
 msgstr "Modo de Saída"
 
-#: operations/common/image-gradient.c:224
+#: operations/common/image-gradient.c:180
 msgid "Image Gradient"
 msgstr "Degradê de imagem"
 
-#: operations/common/image-gradient.c:227
+#: operations/common/image-gradient.c:183
 msgid "Compute gradient magnitude and/or direction by central differences"
 msgstr "Calcula a magnitude do gradiente e/ou direção por diferenças centrais"
 
 #: operations/common/inner-glow.c:85
 msgid "Median fix for non-affected pixels on edges"
-msgstr ""
+msgstr "Correção mediana para pixels não afetados nas bordas"
 
 #: operations/common/inner-glow.c:87
 msgid ""
@@ -2532,26 +2549,31 @@ msgid ""
 "it outline-like. So only slide it as high as you need to cover thin shape "
 "corners."
 msgstr ""
+"O Desfoque Mediano cobre pixels inafetados. Definir o controle deslizante "
+"como alto demais fará ser semelhante a um contorno. "
 
 #: operations/common/inner-glow.c:171
 msgid "Inner Glow"
-msgstr ""
+msgstr "Brilho Interno"
 
 #: operations/common/inner-glow.c:173
 msgid ""
 "GEGL does an inner shadow glow effect; for more interesting use different "
 "blend mode than the default, Replace."
 msgstr ""
+"A GEGL faz um efeito de brilho de sombra interna; para um uso mais "
+"interessante do que o padrão, use um modo de mesclagem diferente do que o "
+"original, Substituir."
 
 #: operations/common/inner-glow.c:175
 msgid "Inner Glow..."
-msgstr ""
+msgstr "Brilho Interno..."
 
 #: operations/common/introspect.c:35
 msgid "Node"
 msgstr "Nó"
 
-#: operations/common/introspect.c:224
+#: operations/common/introspect.c:239
 msgid "GEGL graph visualizer."
 msgstr "Visualizador gráfico GEGL."
 
@@ -2906,67 +2928,67 @@ msgstr "Somente sombra"
 msgid "Shadow minus image"
 msgstr "Sombra menos imagem"
 
-#: operations/common/long-shadow.c:44 operations/common-gpl3+/wind.c:45
+#: operations/common/long-shadow.c:50 operations/common-gpl3+/wind.c:45
 msgid "Style"
 msgstr "Estilo"
 
-#: operations/common/long-shadow.c:47
+#: operations/common/long-shadow.c:53
 msgid "Shadow style"
 msgstr "Estilo da sombra"
 
-#: operations/common/long-shadow.c:50
+#: operations/common/long-shadow.c:56
 msgid "Shadow angle"
 msgstr "Ângulo da sombra"
 
-#: operations/common/long-shadow.c:55 operations/common/motion-blur-linear.c:25
+#: operations/common/long-shadow.c:61 operations/common/motion-blur-linear.c:25
 msgid "Length"
 msgstr "Comprimento"
 
-#: operations/common/long-shadow.c:56
+#: operations/common/long-shadow.c:62
 msgid "Shadow length"
 msgstr "Comprimento da sombra"
 
-#: operations/common/long-shadow.c:66 operations/common/long-shadow.c:81
+#: operations/common/long-shadow.c:70 operations/common/long-shadow.c:83
 #: operations/common-cxx/focus-blur.c:95
 msgid "Midpoint"
 msgstr "Ponto médio"
 
-#: operations/common/long-shadow.c:67
+#: operations/common/long-shadow.c:71
 msgid "Shadow fade midpoint"
 msgstr "Ponto médio do desvanecimento da sombra"
 
-#: operations/common/long-shadow.c:72
+#: operations/common/long-shadow.c:76
 msgid "Midpoint (relative)"
 msgstr "Ponto médio (relativo)"
 
-#: operations/common/long-shadow.c:73
+#: operations/common/long-shadow.c:77
 msgid "Shadow fade midpoint, as a factor of the shadow length"
 msgstr ""
 "Ponto médio do desvanecimento da sombra, como um fator do comprimento da "
 "sombra"
 
-#: operations/common/long-shadow.c:84
+#: operations/common/long-shadow.c:86
 msgid "Shadow color"
 msgstr "Cor da sombra"
 
-#: operations/common/long-shadow.c:87
+#: operations/common/long-shadow.c:89
 msgid "Composition"
 msgstr "Composição"
 
-#: operations/common/long-shadow.c:90
+#: operations/common/long-shadow.c:92
 msgid "Output composition"
 msgstr "Composição de saída"
 
-#: operations/common/long-shadow.c:1646
+#: operations/common/long-shadow.c:1648
 msgid "Long Shadow"
 msgstr "Sombra longa"
 
-#: operations/common/long-shadow.c:1650
+#: operations/common/long-shadow.c:1652
 msgid "Creates a long-shadow effect"
 msgstr "Cria um efeito de sombra longa"
 
-#: operations/common/magick-load.c:27 operations/core/load.c:30
-#: operations/external/png-load.c:33 operations/external/ppm-load.c:26
+#: operations/common/magick-load.c:27 operations/core/load.c:37
+#: operations/external/png-load.c:42 operations/external/ppm-load.c:32
 #: operations/external/raw-load.c:37 operations/external/rgbe-load.c:27
 #: operations/workshop/rawbayer-load.c:26
 msgid "Path of file to load."
@@ -3131,11 +3153,11 @@ msgstr "Alta precisão"
 msgid "Avoid clipping and quantization (slower)"
 msgstr "Evitar corte e quantização (mais lento)"
 
-#: operations/common/median-blur.c:1003
+#: operations/common/median-blur.c:1000
 msgid "Median Blur"
 msgstr "Desfoque médio"
 
-#: operations/common/median-blur.c:1006
+#: operations/common/median-blur.c:1003
 msgid ""
 "Blur resulting from computing the median color in the neighborhood of each "
 "pixel."
@@ -3261,15 +3283,15 @@ msgid "Preserve luminosity"
 msgstr "Preservar luminosidade"
 
 #: operations/common/mono-mixer.c:26
-msgid "Red Channel Multiplier"
+msgid "Red channel multiplier"
 msgstr "Multiplicador do canal vermelho"
 
 #: operations/common/mono-mixer.c:30
-msgid "Green Channel Multiplier"
+msgid "Green channel multiplier"
 msgstr "Multiplicador do canal verde"
 
 #: operations/common/mono-mixer.c:34
-msgid "Blue Channel Multiplier"
+msgid "Blue channel multiplier"
 msgstr "Multiplicador do canal azul"
 
 #: operations/common/mono-mixer.c:113
@@ -3346,18 +3368,14 @@ msgid "Clip base + fog to have a pure white output value"
 msgstr "Cortar base + névoa para ter um valor de saída de branco puro"
 
 #: operations/common/negative-darkroom.c:51
-#, fuzzy
-#| msgid "Clip base + fog"
 msgid "Add base and fog"
 msgstr "Adicione base e névoa"
 
 #: operations/common/negative-darkroom.c:52
 msgid "Artificially reintroduce base and fog."
-msgstr "Reintroduzir artificialmente base e névoa"
+msgstr "Reintroduzir artificialmente base e névoa."
 
 #: operations/common/negative-darkroom.c:57
-#, fuzzy
-#| msgid "Density boost"
 msgid "Cyan density boost"
 msgstr "Aumento de densidade do ciano"
 
@@ -3376,26 +3394,19 @@ msgid "Density boost"
 msgstr "Aumento de densidade"
 
 #: operations/common/negative-darkroom.c:67
-#, fuzzy
-#| msgid "Density boost"
 msgid "Yellow density boost"
-msgstr "Aumento de densidade"
+msgstr "Aumento de densidade do amarelo"
 
 #: operations/common/negative-darkroom.c:72
-#, fuzzy
-#| msgid "Contrast boost"
 msgid "Contrast boost R"
 msgstr "Aumento de contraste R"
 
 #: operations/common/negative-darkroom.c:73
-#, fuzzy
-#| msgid ""
-#| "Increase contrast for papers with fixed contrast (usually color papers)"
 msgid ""
 "Increase red contrast for papers with fixed contrast (usually color papers)"
 msgstr ""
-"Aumente o contraste vermelho em papéis com contraste fixo (geralmente papéis "
-"coloridos)"
+"Aumentar o contraste vermelho em papéis com contraste fixo (geralmente "
+"papéis coloridos)"
 
 #: operations/common/negative-darkroom.c:77
 msgid "Contrast boost"
@@ -3404,23 +3415,18 @@ msgstr "Aumento de contraste"
 #: operations/common/negative-darkroom.c:78
 msgid "Increase contrast for papers with fixed contrast (usually color papers)"
 msgstr ""
-"Aumente o contraste em papéis com contraste fixo (geralmente papéis "
+"Aumentar o contraste em papéis com contraste fixo (geralmente papéis "
 "coloridos)"
 
 #: operations/common/negative-darkroom.c:82
-#, fuzzy
-#| msgid "Contrast boost"
 msgid "Contrast boost B"
 msgstr "Aumento de contraste B"
 
 #: operations/common/negative-darkroom.c:83
-#, fuzzy
-#| msgid ""
-#| "Increase contrast for papers with fixed contrast (usually color papers)"
 msgid ""
 "Increase blue contrast for papers with fixed contrast (usually color papers)"
 msgstr ""
-"Aumente o contraste do azul em papéis com contraste fixo (geralmente papéis "
+"Aumentar o contraste do azul em papéis com contraste fixo (geralmente papéis "
 "coloridos)"
 
 #: operations/common/negative-darkroom.c:88
@@ -3500,8 +3506,7 @@ msgstr "Câmara escura de negativos"
 
 #: operations/common/negative-darkroom.c:440
 msgid "Simulate a film enlargement in an analog darkroom."
-msgstr ""
-"Simula uma ampliação de filme numa sala escura"
+msgstr "Simula uma ampliação de filme numa sala escura."
 
 #: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:2
 msgid "Kodak Professional Ultra Endura"
@@ -3783,7 +3788,7 @@ msgstr ""
 "causada pelo aumento de ângulo"
 
 #: operations/common/newsprint.c:178
-msgid "Angle Boost"
+msgid "Angle boost"
 msgstr "Aumento de ângulo"
 
 #: operations/common/newsprint.c:180
@@ -4014,7 +4019,7 @@ msgid "The amount by which to scale the height values"
 msgstr "Quantidade pela qual escalonar os valores de altura"
 
 #: operations/common/normal-map.c:35
-msgid "X Component"
+msgid "X component"
 msgstr "Componente X"
 
 #: operations/common/normal-map.c:38
@@ -4022,7 +4027,7 @@ msgid "The component used for the X coordinates"
 msgstr "O componente utilizado para as coordenadas X"
 
 #: operations/common/normal-map.c:40
-msgid "Y Component"
+msgid "Y component"
 msgstr "Componente Y"
 
 #: operations/common/normal-map.c:43
@@ -4046,7 +4051,7 @@ msgid "Flip the Y coordinates"
 msgstr "Espelhar as coordenadas Y"
 
 #: operations/common/normal-map.c:51
-msgid "Full Z Range"
+msgid "Full Z range"
 msgstr "Intervalo Z completo"
 
 #: operations/common/normal-map.c:52
@@ -4063,11 +4068,11 @@ msgstr "Repetível"
 msgid "Generate a tileable map"
 msgstr "Gera um mapa formado por unidades repetíveis (textura)"
 
-#: operations/common/normal-map.c:248
+#: operations/common/normal-map.c:203
 msgid "Normal Map"
 msgstr "Mapa normal"
 
-#: operations/common/normal-map.c:251
+#: operations/common/normal-map.c:206
 msgid "Generate a normal map from a height map"
 msgstr "Gerar um mapa normal a partir de um mapa de altura"
 
@@ -4079,7 +4084,7 @@ msgstr ""
 "Valor de opacidade global que é sempre usado por cima do buffer de entrada "
 "auxiliar opcional."
 
-#: operations/common/opacity.c:292
+#: operations/common/opacity.c:297
 msgid ""
 "Weights the opacity of the input both the value of the aux input and the "
 "global value property."
@@ -4203,7 +4208,7 @@ msgstr "A proporção vertical do tamanho de um pixel dentro de cada bloco"
 #: operations/common/pixelize.c:75 operations/common-gpl3+/apply-lens.c:44
 #: operations/common-gpl3+/cubism.c:39
 #: operations/common-gpl3+/lens-distortion.c:57
-#: operations/common-gpl3+/tile-paper.c:76
+#: operations/common-gpl3+/maze.c:71 operations/common-gpl3+/tile-paper.c:76
 msgid "Background color"
 msgstr "Cor do plano de fundo"
 
@@ -4350,11 +4355,11 @@ msgstr "Adaptação de luz"
 msgid "Adaptation to light variation across the image"
 msgstr "Adaptação à variação de luz ao longo da imagem"
 
-#: operations/common/reinhard05.c:317
+#: operations/common/reinhard05.c:318
 msgid "Reinhard 2005 Tone Mapping"
 msgstr "Mapeamento de tons Reinhard 2005"
 
-#: operations/common/reinhard05.c:322
+#: operations/common/reinhard05.c:323
 msgid ""
 "Adapt an image, which may have a high dynamic range, for presentation using "
 "a low dynamic range. This is an efficient global operator derived from "
@@ -4427,16 +4432,16 @@ msgstr "Altera a saturação"
 msgid "Path of file to save."
 msgstr "Caminho do arquivo a salvar."
 
-#: operations/common/save.c:28 operations/core/load.c:33
-#: operations/external/jpg-save.c:44 operations/external/png-load.c:36
-#: operations/external/png-save.c:34 operations/external/tiff-load.c:39
-#: operations/external/tiff-save.c:34
+#: operations/common/save.c:28 operations/core/load.c:40
+#: operations/external/jpg-save.c:50 operations/external/png-load.c:45
+#: operations/external/png-save.c:42 operations/external/tiff-load.c:46
+#: operations/external/tiff-save.c:40
 msgid "Metadata"
 msgstr "Metadados"
 
-#: operations/common/save.c:29 operations/core/load.c:34
-#: operations/external/jpg-save.c:45 operations/external/png-load.c:37
-#: operations/external/png-save.c:35
+#: operations/common/save.c:29 operations/core/load.c:41
+#: operations/external/jpg-save.c:51 operations/external/png-load.c:46
+#: operations/external/png-save.c:43
 msgid "Object providing image metadata"
 msgstr "Objeto provendo metadados de imagem"
 
@@ -4553,7 +4558,7 @@ msgstr ""
 #. * arbitrary.
 #.
 #: operations/common/spherize.c:52 operations/common/unsharp-mask.c:31
-#: operations/common-gpl3+/edge.c:42
+#: operations/common-gpl3+/edge.c:42 operations/workshop/sharpen.c:9
 msgid "Amount"
 msgstr "Quantidade"
 
@@ -4654,15 +4659,15 @@ msgstr ""
 
 #: operations/common/styles.c:29
 msgid "Color, Outline and Shadow"
-msgstr ""
+msgstr "Cor, Contorno e Sombra"
 
 #: operations/common/styles.c:30
 msgid "Bevel and Inner Glow"
-msgstr ""
+msgstr "Chanfro e Brilho Interno"
 
 #: operations/common/styles.c:31
 msgid "Image upload and Outline Bevel"
-msgstr ""
+msgstr "Envio da imagem e Chanfro do Contorno"
 
 #. List of all GUI options
 #. GUI Change list in GUI
@@ -4672,7 +4677,7 @@ msgstr "Parte do filtro a ser exibida"
 
 #: operations/common/styles.c:41
 msgid "Display a different part of the GUI"
-msgstr ""
+msgstr "Exibir uma parte diferente da interface gráfica"
 
 #. Color Overlays GUI options begin here
 #: operations/common/styles.c:45
@@ -4689,7 +4694,7 @@ msgstr "Política de cor"
 
 #: operations/common/styles.c:50
 msgid "Change the blend mode of the color overlay"
-msgstr ""
+msgstr "Mudar o modo de mesclagem da sobreposição de cor"
 
 #: operations/common/styles.c:57
 msgid "No Color"
@@ -4706,7 +4711,7 @@ msgstr "Habilitar contorno"
 
 #: operations/common/styles.c:68
 msgid "Disable or enable the outline"
-msgstr ""
+msgstr "Desativar ou ativar o contorno"
 
 #: operations/common/styles.c:71
 msgid "Outline opacity"
@@ -4718,7 +4723,7 @@ msgstr "Opacidade do contorno"
 
 #: operations/common/styles.c:78
 msgid "Outline X"
-msgstr ""
+msgstr "X do contorno"
 
 #: operations/common/styles.c:79
 msgid "Horizontal outline offset"
@@ -4726,7 +4731,7 @@ msgstr "Deslocamento horizontal do contorno"
 
 #: operations/common/styles.c:86
 msgid "Outline Y"
-msgstr ""
+msgstr "Y do contorno"
 
 #: operations/common/styles.c:87
 msgid "Vertical outline offset"
@@ -4746,7 +4751,7 @@ msgstr "Raio de desfoque do contorno"
 
 #: operations/common/styles.c:114
 msgid "A mild blur for the outline"
-msgstr ""
+msgstr "Um desfoque leve para o contorno"
 
 #: operations/common/styles.c:118
 msgid "Outline grow radius"
@@ -4763,7 +4768,7 @@ msgstr "Cor do contorno"
 
 #: operations/common/styles.c:131
 msgid "Color of the outline (defaults to 'black') "
-msgstr "Cor do contorno (padrão: 'black')"
+msgstr "Cor do contorno (padrão: 'black') "
 
 #: operations/common/styles.c:136
 msgid "Shadow/Glow opacity"
@@ -4772,6 +4777,8 @@ msgstr "Opacidade da sombra/brilho"
 #: operations/common/styles.c:140
 msgid "Shadow opacity which will also enable or disable the shadow glow effect"
 msgstr ""
+"Opacidade da sombra que também irá ativar ou desativar o efeito de brilho "
+"da sombra"
 
 #: operations/common/styles.c:144
 msgid "Shadow/Glow X"
@@ -4812,7 +4819,7 @@ msgstr "Raio de desfoque da sombra/brilho"
 
 #: operations/common/styles.c:183
 msgid "The shadow’s blur range"
-msgstr ""
+msgstr "O intervalo de desfoque da sombra"
 
 #. Bevel's GUI options begin here
 #. This is the Bevel's ENUM List listed in the GUI
@@ -4823,7 +4830,7 @@ msgstr "Habilitar Chanfro"
 
 #: operations/common/styles.c:192
 msgid "Whether to add a bevel effect"
-msgstr ""
+msgstr "Se um efeito de chanfro deve ser adicionado"
 
 #: operations/common/styles.c:209
 msgid "Bevel blend mode"
@@ -4831,11 +4838,11 @@ msgstr "Modo de mistura do chanfro"
 
 #: operations/common/styles.c:210
 msgid "Blend mode of the bevel"
-msgstr ""
+msgstr "Modo de mesclagem do chanfro"
 
 #: operations/common/styles.c:218
 msgid "Chamfer Bevel"
-msgstr "Chanfrar chanfro"
+msgstr "Chanfro reto"
 
 #: operations/common/styles.c:220
 msgid "Bump Bevel"
@@ -4847,7 +4854,7 @@ msgstr "Selecionar chanfro"
 
 #: operations/common/styles.c:226
 msgid "Type of bevel "
-msgstr "Tipo de chanfro"
+msgstr "Tipo de chanfro "
 
 #: operations/common/styles.c:232
 msgid "Bevel depth"
@@ -4855,7 +4862,7 @@ msgstr "Profundidade do chanfro"
 
 #: operations/common/styles.c:233
 msgid "Emboss depth for the bevel"
-msgstr ""
+msgstr "Profundidade do relevo para o chanfro"
 
 #: operations/common/styles.c:239
 msgid "Bevel elevation"
@@ -4863,7 +4870,7 @@ msgstr "Elevação do chanfro"
 
 #: operations/common/styles.c:240
 msgid "Emboss elevation of the bevel"
-msgstr ""
+msgstr "Elevação do relevo para o chanfro"
 
 #: operations/common/styles.c:247
 msgid "Bevel azimuth"
@@ -4871,37 +4878,39 @@ msgstr "Azimute do chanfro"
 
 #: operations/common/styles.c:248
 msgid "Emboss azimuth of the bevel"
-msgstr ""
+msgstr "Relevar azimute do chanfro"
 
 #: operations/common/styles.c:255
 msgid "Bevel radius (bump only)"
-msgstr ""
+msgstr "Raio do chanfro (somente relevo)"
 
 #: operations/common/styles.c:259
 msgid ""
 "Internal gaussian blur to inflate the bump bevel. This option does not work "
 "on chamfer"
 msgstr ""
+"Desfoque gaussiano interno para inflar o chanfro do contorno. Essa opção não "
+"funciona ao chanfrar"
 
 #: operations/common/styles.c:265
 msgid "Levels low output lighting for Bevel"
-msgstr ""
+msgstr "Iluminação da saída baixa do nível para o chanfro"
 
 #: operations/common/styles.c:266
 msgid "Levels low output as a light adjustment for the bevel"
-msgstr ""
+msgstr "Saída baixa do nível como um ajuste de luz para o chanfro"
 
 #: operations/common/styles.c:274
 msgid "Levels high output lighting for Bevel"
-msgstr ""
+msgstr "Iluminação da saída alta do nível para o chanfro"
 
 #: operations/common/styles.c:275
 msgid "Levels high output as a light adjustment for the bevel"
-msgstr ""
+msgstr "Saída alta do nível como um ajuste de luz para o chanfro"
 
 #: operations/common/styles.c:283
 msgid "Dark Bevel/ignore image mode"
-msgstr ""
+msgstr "Chanfro escuro/ignorar o modo da imagem"
 
 #: operations/common/styles.c:284
 msgid ""
@@ -4910,16 +4919,19 @@ msgid ""
 "darker colors. The effect is noticeable on bump bevel but barely effects "
 "chamfer bevel"
 msgstr ""
+"Isso instrui o chanfro de contorno a ignorar os detalhes da imagem se houver "
+"uma sobreposição de arquivo de imagem abaixo dela. Também permite o chanfro "
+"do contorno funcionar melhor quando o usuário seleciona cores mais escuras."
 
 #. This operation is extremely important for bevels with image file overlays
 #. Inner Glow GUI options begin here
 #: operations/common/styles.c:294
 msgid "Enable Inner Glow"
-msgstr ""
+msgstr "Ativar Brilho Interno"
 
 #: operations/common/styles.c:295
 msgid "Whether to add the inner glow effect"
-msgstr ""
+msgstr "Se o efeito de brilho interno deve ser adicionado"
 
 #: operations/common/styles.c:304
 msgid "Normal"
@@ -4935,11 +4947,11 @@ msgstr "Tela"
 
 #: operations/common/styles.c:314
 msgid "Plus"
-msgstr ""
+msgstr "Mais"
 
 #: operations/common/styles.c:317
 msgid "Blend mode of Inner Glow"
-msgstr ""
+msgstr "Modo de mesclagem do Brilho Interno"
 
 #: operations/common/styles.c:323
 msgid "Inner Glow's blur radius"
@@ -4955,19 +4967,19 @@ msgstr "Raio de expansão do brilho interno"
 
 #: operations/common/styles.c:340
 msgid "The distance to expand the inner glow before blurring"
-msgstr ""
+msgstr "A distância para expandir o brilho interno antes de desfocar"
 
 #: operations/common/styles.c:344
 msgid "Inner Glow's opacity"
-msgstr ""
+msgstr "Opacidade do Brilho Interno"
 
 #: operations/common/styles.c:347
 msgid "Opacity of the inner glow"
-msgstr ""
+msgstr "Opacidade do brilho interno"
 
 #: operations/common/styles.c:351
 msgid "Inner Glow's color"
-msgstr ""
+msgstr "Cor do Brilho Interno"
 
 #: operations/common/styles.c:352
 msgid "The color of the inner glow"
@@ -4975,11 +4987,11 @@ msgstr "A cor do brilho interno"
 
 #: operations/common/styles.c:356
 msgid "Inner Glow's unmodified pixel fix"
-msgstr ""
+msgstr "Correção de pixel sem modificar"
 
 #: operations/common/styles.c:358
 msgid "Cover pixels that inner glow might miss"
-msgstr ""
+msgstr "Cobrir pixels que o brilho interno pode não afetar"
 
 #. Without this Inner Glow would miss many pixels around alpha defined shapes edges'
 #. Image file overlay GUI options begin here
@@ -4989,11 +5001,11 @@ msgstr "Habilitar envio de imagem"
 
 #: operations/common/styles.c:366 operations/common/styles.c:465
 msgid "Whether to enable or disable the image file upload."
-msgstr ""
+msgstr "Se deve ativar ou desativar o envio do arquivo de imagem."
 
 #: operations/common/styles.c:369
 msgid "Image file overlay"
-msgstr ""
+msgstr "Sobreposição do arquivo de imagem"
 
 #: operations/common/styles.c:370
 msgid ""
@@ -5009,82 +5021,82 @@ msgstr "Opacidade da sobreposição do arquivo de imagem"
 
 #: operations/common/styles.c:377
 msgid "Opacity of the image file overlay that was uploaded. "
-msgstr ""
+msgstr "Opacidade da sobreposição do arquivo de imagem que foi enviada. "
 
 #: operations/common/styles.c:388
 msgid ""
 "Saturation adjustment of the uploaded image file or whatever is on canvas"
-msgstr ""
+msgstr "Ajuste de saturação da imagem enviada ou do que estiver na tela"
 
 #: operations/common/styles.c:393
 msgid ""
 "Lightness adjustment of the uploaded image file or whatever is on canvas"
-msgstr ""
+msgstr "Ajuste de claridade da imagem enviada ou do que estiver na tela"
 
 #. Outline special options in GUI begin here
 #: operations/common/styles.c:398
 msgid "Enable advanced options on Outline (requires outline)"
-msgstr ""
+msgstr "Ativar opções avançadas no contorno (requer contorno)"
 
 #: operations/common/styles.c:399
 msgid "Turn on advanced outline abilities"
-msgstr ""
+msgstr "Ativar recursos avançados do contorno"
 
 #: operations/common/styles.c:404
 msgid "Enable Outline Bevel (requires advanced options)"
-msgstr ""
+msgstr "Ativar chanfragem do contorno (requer configurações avançadas)"
 
 #: operations/common/styles.c:405
 msgid "Turn on outlines ability to bevel"
-msgstr ""
+msgstr "Ativar a capacidade de chanfrar contornos"
 
 #: operations/common/styles.c:426
 msgid "Outline Bevel blend mode"
-msgstr ""
+msgstr "Modo de mesclagem do chanfro do contorno"
 
 #: operations/common/styles.c:427
 msgid "Blend mode of the outline bevel"
-msgstr ""
+msgstr "Modo de mesclagem para o chanfro do contorno"
 
 #: operations/common/styles.c:434
 msgid "Outline Bevel depth"
-msgstr ""
+msgstr "Profundidade do chanfro do contorno"
 
 #: operations/common/styles.c:435
 msgid "Emboss depth for the outline bevel"
-msgstr ""
+msgstr "Profundidade do relevo para o chanfro do contorno"
 
 #: operations/common/styles.c:440
 msgid "Outline Bevel elevation"
-msgstr ""
+msgstr "Elevação do chanfro do relevo"
 
 #: operations/common/styles.c:441
 msgid "Emboss elevation for the outline bevel"
-msgstr ""
+msgstr "Elevação do relevo para o chanfro do contorno"
 
 #: operations/common/styles.c:447
 msgid "Outline Bevel azimuth"
-msgstr ""
+msgstr "Azimute de chanfro do contorno"
 
 #: operations/common/styles.c:448
 msgid "Emboss azimuth for the outline bevel"
-msgstr ""
+msgstr "Azimute do relevo para o chanfro do contorno"
 
 #: operations/common/styles.c:455
 msgid "Outline Bevel radius"
-msgstr ""
+msgstr "Raio do chanfro do contorno"
 
 #: operations/common/styles.c:456
 msgid "Internal gaussian blur to inflate the outline bevel"
-msgstr ""
+msgstr "Desfoque gaussiano para inflar o chanfro do contorno"
 
 #: operations/common/styles.c:464
 msgid "Enable image upload on Outline (requires advanced options)"
-msgstr ""
+msgstr "Ativar o envio de imagem no contorno (requer opções avançadas)"
 
 #: operations/common/styles.c:469
 msgid "Outline image file overlay"
-msgstr ""
+msgstr "Sobreposição de arquivo de imagem do contorno"
 
 #: operations/common/styles.c:470
 msgid ""
@@ -5104,23 +5116,25 @@ msgstr "Ajuste de opacidade da imagem do contorno"
 
 #: operations/common/styles.c:481
 msgid "Levels low output lighting for Outline Bevel"
-msgstr ""
+msgstr "Iluminação da saída alta do nível para o chanfro de contorno"
 
 #: operations/common/styles.c:482
 msgid "Levels low output as a light adjustment for the outline bevel"
 msgstr ""
+"Saída baixa do nível como um ajustamento de luz para o chanfro do contorno"
 
 #: operations/common/styles.c:489
 msgid "Levels high output lighting for Outline Bevel"
-msgstr ""
+msgstr "Iluminação da saída alta do nível para o chanfro do contorno"
 
 #: operations/common/styles.c:490
 msgid "Levels high output as a light adjustment for the outline bevel"
 msgstr ""
+"Saída alta do nível como um ajustamento de luz para o chanfro do contorno"
 
 #: operations/common/styles.c:498
 msgid "Outline Dark Bevel/ignore image mode"
-msgstr ""
+msgstr "Chanfro escuro de contorno/ignorar o modo da imagem"
 
 #: operations/common/styles.c:499
 msgid ""
@@ -5128,6 +5142,9 @@ msgid ""
 "image file overlay below it. It also allows outline bevel to work better "
 "when the user selects darker colors."
 msgstr ""
+"Isso instrui o chanfro de contorno a ignorar os detalhes da imagem se houver "
+"uma sobreposição de arquivo de imagem abaixo dela. Também permite o chanfro "
+"do contorno funcionar melhor quando o usuário seleciona cores mais escuras."
 
 #: operations/common/styles.c:1267
 msgid "GEGL Styles"
@@ -5138,10 +5155,13 @@ msgid ""
 "An engine to style text and add popular effects to alpha channel images. "
 "Effects include outline, bevel, shadow, and inner glow all in one place."
 msgstr ""
+"Um mecanismo para estilizar texto e adicionar efeitos populares a imagens de "
+"canais alfa. Os efeitos incluem contorno, sombra e brilho interno, todos em "
+"um lugar."
 
 #: operations/common/styles.c:1273
 msgid "Text Styling..."
-msgstr ""
+msgstr "Estilização do Texto..."
 
 #: operations/common/svg-huerotate.c:27 operations/common/svg-matrix.c:27
 #: operations/common/svg-saturate.c:25
@@ -5277,25 +5297,19 @@ msgstr ""
 
 #: operations/common/vibrance.c:24 operations/common/vibrance.c:77
 msgid "Vibrance"
-msgstr ""
+msgstr "Vibração"
 
 #: operations/common/vibrance.c:25
-#, fuzzy
-#| msgid "Chroma adjustment"
 msgid "Vibrance (chroma) adjustment"
-msgstr "Ajuste de croma"
+msgstr "Ajuste de vibração (croma)"
 
 #: operations/common/vibrance.c:31
-#, fuzzy
-#| msgid "Horizontal scale factor"
 msgid "Saturation scale factor"
-msgstr "Fator de escala horizontal"
+msgstr "Fator de escala de saturação"
 
 #: operations/common/vibrance.c:79
-#, fuzzy
-#| msgid "Remaps the intensity range of the image"
 msgid "Adjusts the saturation and vibrance of the image."
-msgstr "Remapeia o intervalo de intensidade da imagem"
+msgstr "Ajusta a saturação e a vibração da imagem."
 
 #: operations/common/vignette.c:32
 msgid "Vignette shape"
@@ -5385,9 +5399,9 @@ msgstr "Regularização espacial"
 
 #: operations/common/waterpixels.c:49
 msgid ""
-"trade-off between superpixel regularity and adherence to object boundaries"
+"Trade-off between superpixel regularity and adherence to object boundaries"
 msgstr ""
-"balanço entre regularidade de superpixel e aderência às fronteiras do objeto"
+"Balanço entre regularidade de superpixel e aderência às fronteiras do objeto"
 
 #: operations/common/waterpixels.c:52
 msgid "Superpixels color"
@@ -5419,11 +5433,11 @@ msgstr "sinalizar"
 msgid "Pointer to flag value for unlabelled pixels"
 msgstr "Ponteiro para sinalizar valores de pixels não-rotulados"
 
-#: operations/common/watershed-transform.c:489
+#: operations/common/watershed-transform.c:492
 msgid "Watershed Transform"
 msgstr "Transformação Bacia Hidrográfica (Watershed)"
 
-#: operations/common/watershed-transform.c:492
+#: operations/common/watershed-transform.c:495
 msgid ""
 "Labels propagation by watershed transformation. Output buffer will keep the "
 "input format. Unlabelled pixels are marked with a given flag value (by "
@@ -5501,39 +5515,42 @@ msgid "Edge handling"
 msgstr "Gerenciamento da borda"
 
 #: operations/common-cxx/distance-transform.cc:41
-msgid "How areas outside the input are considered when calculating distance"
+msgid ""
+"How areas outside the input are considered when calculating distance. Also "
+"known as: boundary conditions."
 msgstr ""
-"Como áreas fora da entrada são considerados quando calcula-se distâncias"
+"Como áreas fora da entrada são considerados quando calcula-se distâncias. "
+"Também conhecido como: condições de fronteira"
 
-#: operations/common-cxx/distance-transform.cc:43
+#: operations/common-cxx/distance-transform.cc:44
 msgid "Threshold low"
 msgstr "Limiar baixo"
 
-#: operations/common-cxx/distance-transform.cc:46
+#: operations/common-cxx/distance-transform.cc:47
 msgid "Threshold high"
 msgstr "Limiar alto"
 
-#: operations/common-cxx/distance-transform.cc:49
-msgid "Grayscale Averaging"
+#: operations/common-cxx/distance-transform.cc:50
+msgid "Grayscale averaging"
 msgstr "Média de escala de cinza"
 
-#: operations/common-cxx/distance-transform.cc:50
+#: operations/common-cxx/distance-transform.cc:51
 msgid "Number of computations for grayscale averaging"
 msgstr "Número de cálculos para média de escala de cinza"
 
-#: operations/common-cxx/distance-transform.cc:56
+#: operations/common-cxx/distance-transform.cc:57
 msgid "Normalize output to range 0.0 to 1.0."
 msgstr "Normalizar a saída entre 0.0 e 1.0."
 
-#: operations/common-cxx/distance-transform.cc:532
+#: operations/common-cxx/distance-transform.cc:533
 msgid "Distance Transform"
 msgstr "Transformar distância"
 
-#: operations/common-cxx/distance-transform.cc:536
+#: operations/common-cxx/distance-transform.cc:537
 msgid "Calculate a distance transform"
 msgstr "Calcular uma transformação de distância"
 
-#: operations/common-cxx/focus-blur.c:30 operations/common-cxx/lens-blur.cc:507
+#: operations/common-cxx/focus-blur.c:30 operations/common-cxx/lens-blur.cc:508
 msgid "Lens Blur"
 msgstr "Desfoque de lente"
 
@@ -5545,23 +5562,23 @@ msgstr "Tipo de desfoque"
 msgid "Out-of-focus blur radius"
 msgstr "Raio de desfoque fora de foco"
 
-#: operations/common-cxx/focus-blur.c:52 operations/common-cxx/lens-blur.cc:34
+#: operations/common-cxx/focus-blur.c:52 operations/common-cxx/lens-blur.cc:35
 msgid "Highlight factor"
 msgstr "Fator de destaque"
 
-#: operations/common-cxx/focus-blur.c:53 operations/common-cxx/lens-blur.cc:35
+#: operations/common-cxx/focus-blur.c:53 operations/common-cxx/lens-blur.cc:36
 msgid "Relative highlight strength"
 msgstr "Força relativa de destaque"
 
-#: operations/common-cxx/focus-blur.c:57 operations/common-cxx/lens-blur.cc:38
+#: operations/common-cxx/focus-blur.c:57 operations/common-cxx/lens-blur.cc:39
 msgid "Highlight threshold (low)"
 msgstr "Limiar de destaque (baixo)"
 
-#: operations/common-cxx/focus-blur.c:61 operations/common-cxx/lens-blur.cc:42
+#: operations/common-cxx/focus-blur.c:61 operations/common-cxx/lens-blur.cc:43
 msgid "Highlight threshold"
 msgstr "Limiar de destaque"
 
-#: operations/common-cxx/focus-blur.c:64 operations/common-cxx/lens-blur.cc:44
+#: operations/common-cxx/focus-blur.c:64 operations/common-cxx/lens-blur.cc:45
 msgid "Highlight threshold (high)"
 msgstr "Limiar de destaque (alto)"
 
@@ -5644,27 +5661,27 @@ msgstr "Redução de ruído DCT"
 msgid "Denoising algorithm using a per-patch DCT thresholding"
 msgstr "Algoritmo de redução de ruído que usa um limiar DCT por correção"
 
-#: operations/common-cxx/lens-blur.cc:49
+#: operations/common-cxx/lens-blur.cc:50
 msgid "Clip to input extents"
 msgstr "Cortar para extensão de entrada"
 
-#: operations/common-cxx/lens-blur.cc:50
+#: operations/common-cxx/lens-blur.cc:51
 msgid "Clip output to the input extents"
 msgstr "Cortar saída para a extensão de entrada"
 
-#: operations/common-cxx/lens-blur.cc:52
+#: operations/common-cxx/lens-blur.cc:53
 #: operations/common-cxx/piecewise-blend.cc:38
 #: operations/common-cxx/variable-blur.c:37
 msgid "Linear mask"
 msgstr "Máscara linear"
 
-#: operations/common-cxx/lens-blur.cc:53
+#: operations/common-cxx/lens-blur.cc:54
 #: operations/common-cxx/piecewise-blend.cc:39
 #: operations/common-cxx/variable-blur.c:38
 msgid "Use linear mask values"
 msgstr "Usa valores de máscara linear"
 
-#: operations/common-cxx/lens-blur.cc:510
+#: operations/common-cxx/lens-blur.cc:511
 msgid "Simulate out-of-focus lens blur"
 msgstr "Simular desfoque de lente fora-de-foco"
 
@@ -5794,7 +5811,7 @@ msgid "Number of subdivisions"
 msgstr "Número de subdivisões"
 
 #: operations/common-gpl3+/bayer-matrix.c:29 operations/common-gpl3+/sinus.c:31
-msgid "X Scale"
+msgid "Scale X"
 msgstr "Escala X"
 
 #: operations/common-gpl3+/bayer-matrix.c:30
@@ -5802,7 +5819,7 @@ msgid "Horizontal pattern scale"
 msgstr "Escala de padrão horizontal"
 
 #: operations/common-gpl3+/bayer-matrix.c:36 operations/common-gpl3+/sinus.c:38
-msgid "Y Scale"
+msgid "Scale Y"
 msgstr "Escala Y"
 
 #: operations/common-gpl3+/bayer-matrix.c:37
@@ -5863,20 +5880,10 @@ msgstr "Expoente"
 msgid "Value exponent (logarithmic scale)"
 msgstr "Expoente do valor (escala logarítmica)"
 
-#: operations/common-gpl3+/bayer-matrix.c:73
-#: operations/common-gpl3+/linear-sinusoid.c:81
-msgid "X Offset"
-msgstr "Deslocamento X"
-
 #: operations/common-gpl3+/bayer-matrix.c:74
 #: operations/common-gpl3+/linear-sinusoid.c:82
 msgid "Offset for X axis"
 msgstr "Deslocamento para o eixo X"
-
-#: operations/common-gpl3+/bayer-matrix.c:80
-#: operations/common-gpl3+/linear-sinusoid.c:88
-msgid "Y Offset"
-msgstr "Deslocamento Y"
 
 #: operations/common-gpl3+/bayer-matrix.c:81
 #: operations/common-gpl3+/linear-sinusoid.c:89
@@ -5944,7 +5951,7 @@ msgid "Ambient lighting factor"
 msgstr "Fator de luz ambiente"
 
 #: operations/common-gpl3+/bump-map.c:472
-msgid "Height Map"
+msgid "Height map"
 msgstr "Mapa de altura"
 
 #: operations/common-gpl3+/bump-map.c:476
@@ -5964,11 +5971,12 @@ msgstr ""
 "um buffer a ser aplicado como um mapa de relevo em outro buffer e produz um "
 "agradável efeito de relevo."
 
-#: operations/common-gpl3+/cartoon.c:28
+#: operations/common-gpl3+/cartoon.c:28 operations/common-gpl3+/oilify.c:28
+#: operations/common-gpl3+/photocopy.c:26
 msgid "Mask radius"
 msgstr "Raio da máscara"
 
-#: operations/common-gpl3+/cartoon.c:31
+#: operations/common-gpl3+/cartoon.c:31 operations/common-gpl3+/photocopy.c:32
 msgid "Percent black"
 msgstr "Porcentagem de preto"
 
@@ -6072,7 +6080,7 @@ msgstr ""
 "Remistura cores, definindo contribuições relativas dos componentes da fonte."
 
 #: operations/common-gpl3+/color-exchange.c:31
-msgid "From Color"
+msgid "From color"
 msgstr "Da cor"
 
 #: operations/common-gpl3+/color-exchange.c:32
@@ -6080,7 +6088,7 @@ msgid "The color to change."
 msgstr "A cor a mudar."
 
 #: operations/common-gpl3+/color-exchange.c:34
-msgid "To Color"
+msgid "To color"
 msgstr "Para a cor"
 
 #: operations/common-gpl3+/color-exchange.c:35
@@ -6088,7 +6096,7 @@ msgid "Replacement color."
 msgstr "Cor substituta."
 
 #: operations/common-gpl3+/color-exchange.c:37
-msgid "Red Threshold"
+msgid "Red threshold"
 msgstr "Limiar vermelho"
 
 #: operations/common-gpl3+/color-exchange.c:38
@@ -6096,7 +6104,7 @@ msgid "Red threshold of the input color"
 msgstr "Limiar de vermelho da cor de entrada"
 
 #: operations/common-gpl3+/color-exchange.c:41
-msgid "Green Threshold"
+msgid "Green threshold"
 msgstr "Limiar verde"
 
 #: operations/common-gpl3+/color-exchange.c:42
@@ -6104,7 +6112,7 @@ msgid "Green threshold of the input color"
 msgstr "Limiar de verde da cor de entrada"
 
 #: operations/common-gpl3+/color-exchange.c:45
-msgid "Blue Threshold"
+msgid "Blue threshold"
 msgstr "Limiar azul"
 
 #: operations/common-gpl3+/color-exchange.c:46
@@ -6418,7 +6426,7 @@ msgstr "Vertical ou angular"
 
 #: operations/common-gpl3+/displace.c:200
 msgid "Vertical or angular per pixel input"
-msgstr ""
+msgstr "Entrada vertical ou angular por pixel"
 
 #: operations/common-gpl3+/displace.c:479
 msgid "Displace"
@@ -6497,8 +6505,8 @@ msgid "Bumpmap (preserve original colors)"
 msgstr "Mapa de relevo (preserva as cores originais)"
 
 #: operations/common-gpl3+/emboss.c:30
-msgid "Emboss Type"
-msgstr "Tipo de relevo"
+msgid "Emboss type"
+msgstr "Tipo de gravação em relevo"
 
 #: operations/common-gpl3+/emboss.c:32
 msgid "Rendering type"
@@ -6866,7 +6874,7 @@ msgid "Adds a lens flare effect."
 msgstr "Adiciona um efeito de clarão de lente."
 
 #: operations/common-gpl3+/linear-sinusoid.c:25
-msgid "X Period"
+msgid "Period X"
 msgstr "Período X"
 
 #: operations/common-gpl3+/linear-sinusoid.c:26
@@ -6874,7 +6882,7 @@ msgid "Period for X axis"
 msgstr "Período para o eixo X"
 
 #: operations/common-gpl3+/linear-sinusoid.c:32
-msgid "Y Period"
+msgid "Period Y"
 msgstr "Período Y"
 
 #: operations/common-gpl3+/linear-sinusoid.c:33
@@ -6882,7 +6890,7 @@ msgid "Period for Y axis"
 msgstr "Período para o eixo Y"
 
 #: operations/common-gpl3+/linear-sinusoid.c:39
-msgid "X Amplitude"
+msgid "Amplitude X"
 msgstr "Amplitude X"
 
 #: operations/common-gpl3+/linear-sinusoid.c:40
@@ -6890,7 +6898,7 @@ msgid "Amplitude for X axis (logarithmic scale)"
 msgstr "Amplitude para o eixo X (escala logarítmica)"
 
 #: operations/common-gpl3+/linear-sinusoid.c:45
-msgid "Y Amplitude"
+msgid "Amplitude Y"
 msgstr "Amplitude Y"
 
 #: operations/common-gpl3+/linear-sinusoid.c:46
@@ -6898,7 +6906,7 @@ msgid "Amplitude for Y axis (logarithmic scale)"
 msgstr "Amplitude para o eixo Y (escala logarítmica)"
 
 #: operations/common-gpl3+/linear-sinusoid.c:51
-msgid "X Phase"
+msgid "Phase X"
 msgstr "Fase X"
 
 #: operations/common-gpl3+/linear-sinusoid.c:52
@@ -6906,7 +6914,7 @@ msgid "Phase for X axis"
 msgstr "Fase para o eixo X"
 
 #: operations/common-gpl3+/linear-sinusoid.c:58
-msgid "Y Phase"
+msgid "Phase Y"
 msgstr "Fase Y"
 
 #: operations/common-gpl3+/linear-sinusoid.c:59
@@ -6950,16 +6958,12 @@ msgid "Maze algorithm type"
 msgstr "Tipo de algoritmo de labirinto"
 
 #: operations/common-gpl3+/maze.c:67
-msgid "Foreground Color"
+msgid "Foreground color"
 msgstr "Cor de frente"
 
 #: operations/common-gpl3+/maze.c:68
 msgid "The foreground color"
 msgstr "A cor de primeiro plano"
-
-#: operations/common-gpl3+/maze.c:71
-msgid "Background Color"
-msgstr "Cor de fundo"
 
 #: operations/common-gpl3+/maze.c:72
 msgid "The background color"
@@ -6997,7 +7001,8 @@ msgstr "Geometria do bloco"
 msgid "What shape to use for tiles"
 msgstr "Qual forma a ser usada nos blocos"
 
-#: operations/common-gpl3+/mosaic.c:51
+#: operations/common-gpl3+/mosaic.c:51 operations/common-gpl3+/tile-glass.c:34
+#: operations/common-gpl3+/tile-paper.c:47
 msgid "Tile height"
 msgstr "Altura do bloco"
 
@@ -7123,7 +7128,7 @@ msgstr ""
 "Deslizar aleatoriamente alguns pixels para baixo (similar a derretimento)"
 
 #: operations/common-gpl3+/noise-solid.c:36
-msgid "X Size"
+msgid "X size"
 msgstr "Tamanho X"
 
 #: operations/common-gpl3+/noise-solid.c:37
@@ -7131,7 +7136,7 @@ msgid "Horizontal texture size"
 msgstr "Tamanho horizontal da textura"
 
 #: operations/common-gpl3+/noise-solid.c:43
-msgid "Y Size"
+msgid "Y size"
 msgstr "Tamanho Y"
 
 #: operations/common-gpl3+/noise-solid.c:44
@@ -7162,10 +7167,6 @@ msgstr "Ruído sólido"
 msgid "Create a random cloud-like texture"
 msgstr "Cria uma textura aleatória similar a uma nuvem"
 
-#: operations/common-gpl3+/oilify.c:28 operations/common-gpl3+/photocopy.c:26
-msgid "Mask Radius"
-msgstr "Raio da máscara"
-
 #: operations/common-gpl3+/oilify.c:29
 msgid ""
 "Radius of circle around pixel, can also be scaled per pixel by a buffer on "
@@ -7191,7 +7192,7 @@ msgid "Histogram size"
 msgstr "Tamanho do histograma"
 
 #: operations/common-gpl3+/oilify.c:44
-msgid "Intensity Mode"
+msgid "Intensity mode"
 msgstr "Modo de intensidade"
 
 #: operations/common-gpl3+/oilify.c:45
@@ -7230,13 +7231,9 @@ msgstr "Oleificar"
 msgid "Emulate an oil painting"
 msgstr "Emular uma pintura a óleo"
 
-#: operations/common-gpl3+/photocopy.c:32
-msgid "Percent Black"
-msgstr "Percentagem preto"
-
 #: operations/common-gpl3+/photocopy.c:35
-msgid "Percent White"
-msgstr "Percentagem branco"
+msgid "Percent white"
+msgstr "Percentagem de branco"
 
 #: operations/common-gpl3+/photocopy.c:329
 msgid "Photocopy"
@@ -7650,19 +7647,14 @@ msgstr "Texturiza a imagem como se ela estivesse em uma tela de pintura."
 
 #: operations/common-gpl3+/tile-glass.c:28
 #: operations/common-gpl3+/tile-paper.c:40
-msgid "Tile Width"
+msgid "Tile width"
 msgstr "Largura do bloco"
 
-#: operations/common-gpl3+/tile-glass.c:34
-#: operations/common-gpl3+/tile-paper.c:47
-msgid "Tile Height"
-msgstr "Altura do bloco"
-
-#: operations/common-gpl3+/tile-glass.c:233
+#: operations/common-gpl3+/tile-glass.c:228
 msgid "Tile Glass"
 msgstr "Mosaico de vidro"
 
-#: operations/common-gpl3+/tile-glass.c:238
+#: operations/common-gpl3+/tile-glass.c:233
 msgid "Simulate distortion caused by rectangular glass tiles"
 msgstr "Simular a distorção causada por ladrilhos de vidro"
 
@@ -7732,11 +7724,11 @@ msgstr "Centro dos ladrilhos"
 msgid "Background type"
 msgstr "Tipo de fundo"
 
-#: operations/common-gpl3+/tile-paper.c:462
+#: operations/common-gpl3+/tile-paper.c:490
 msgid "Paper Tile"
 msgstr "Tiras de papel"
 
-#: operations/common-gpl3+/tile-paper.c:467
+#: operations/common-gpl3+/tile-paper.c:495
 msgid "Cut image into paper tiles, and slide them"
 msgstr "Corta a imagem em pedaços de papel e os desliza"
 
@@ -7838,7 +7830,7 @@ msgstr "Propagar canal de valor"
 
 #: operations/common-gpl3+/value-propagate.c:73
 msgid "Whether to propagate a pixel's color"
-msgstr "Se deve-se propagar a cor do pixel"
+msgstr "Se a cor do pixel deve ser propagada"
 
 #: operations/common-gpl3+/value-propagate.c:75
 msgid "Propagating alpha channel"
@@ -7846,7 +7838,7 @@ msgstr "Propagar canal do alfa"
 
 #: operations/common-gpl3+/value-propagate.c:76
 msgid "Whether to propagate a pixel's opacity"
-msgstr "Se deve-se propagar a opacidade do pixel"
+msgstr "Se a opacidade do pixel deve ser propagada"
 
 #: operations/common-gpl3+/value-propagate.c:645
 msgid "Value Propagate"
@@ -8016,7 +8008,7 @@ msgid "Direction of the effect"
 msgstr "Direção do efeito"
 
 #: operations/common-gpl3+/wind.c:55
-msgid "Edge Affected"
+msgid "Edge affected"
 msgstr "Borda afetada"
 
 #: operations/common-gpl3+/wind.c:58
@@ -8188,19 +8180,19 @@ msgstr ""
 "em 0.0 é nada está conectado ao auxiliar, a caixa delimitadora do nó no fim "
 "de produção de uma cadeia de entrada é utilizada."
 
-#: operations/core/load.c:31 operations/external/jp2-load.c:27
-#: operations/external/jpg-load.c:26 operations/external/pdf-load.c:27
-#: operations/external/png-load.c:34 operations/external/ppm-load.c:27
-#: operations/external/svg-load.c:27 operations/external/tiff-load.c:31
-#: operations/external/webp-load.c:27
+#: operations/core/load.c:38 operations/external/jp2-load.c:30
+#: operations/external/jpg-load.c:36 operations/external/pdf-load.c:27
+#: operations/external/png-load.c:43 operations/external/ppm-load.c:33
+#: operations/external/svg-load.c:31 operations/external/tiff-load.c:38
+#: operations/external/webp-load.c:30
 msgid "URI"
 msgstr "URI"
 
-#: operations/core/load.c:32
+#: operations/core/load.c:39
 msgid "URI of file to load."
 msgstr "URI do arquivo a carregar."
 
-#: operations/core/load.c:372
+#: operations/core/load.c:376
 msgid ""
 "Multipurpose file loader, that uses other native handlers, and fallback "
 "conversion using Image Magick's convert."
@@ -8232,7 +8224,7 @@ msgstr "Caminho do arquivo de vídeo para carregar"
 msgid "Frame number"
 msgstr "Número de quadros"
 
-#: operations/external/ff-load.c:37 operations/external/gif-load.c:38
+#: operations/external/ff-load.c:37 operations/external/gif-load.c:41
 msgid "frames"
 msgstr "quadros"
 
@@ -8280,7 +8272,7 @@ msgstr "Carregador de quadro FFmpeg"
 msgid "FFmpeg video frame importer."
 msgstr "Importador de quadro de vídeo FFmpeg."
 
-#: operations/external/ff-save.c:31 operations/external/png-save.c:27
+#: operations/external/ff-save.c:31 operations/external/png-save.c:35
 #: operations/external/ppm-save.c:26 operations/external/rgbe-save.c:27
 msgid "Target path and filename, use '-' for stdout."
 msgstr "Caminho e nome do arquivo de destino, use '-' para stdout."
@@ -8429,161 +8421,161 @@ msgstr "Gravador de quadro FFmpeg"
 msgid "FFmpeg video output sink"
 msgstr "Canal de saída de vídeo FFmpeg"
 
-#: operations/external/gif-load.c:36
+#: operations/external/gif-load.c:39
 msgid "frame"
 msgstr "quadro"
 
-#: operations/external/gif-load.c:37
+#: operations/external/gif-load.c:40
 msgid "frame number to decode"
 msgstr "número de quadros a se decodificar"
 
-#: operations/external/gif-load.c:39
+#: operations/external/gif-load.c:42
 msgid "Number of frames in gif animation"
 msgstr "Número de frames em uma animação gif"
 
-#: operations/external/gif-load.c:40
+#: operations/external/gif-load.c:43
 msgid "frame-delay"
 msgstr "frame-delay"
 
-#: operations/external/gif-load.c:41
+#: operations/external/gif-load.c:44
 msgid "Delay in ms for last decoded frame"
 msgstr "Atraso em milisegundos para o último frame decodificado"
 
-#: operations/external/gif-load.c:248
+#: operations/external/gif-load.c:249
 msgid "GIF File Loader"
 msgstr "Carregador de arquivo GIF"
 
-#: operations/external/gif-load.c:250
+#: operations/external/gif-load.c:251
 msgid "GIF image loader."
 msgstr "Carregador de imagem GIF."
 
-#: operations/external/jp2-load.c:28 operations/external/svg-load.c:28
-#: operations/external/tiff-load.c:32 operations/external/webp-load.c:28
+#: operations/external/jp2-load.c:31 operations/external/svg-load.c:32
+#: operations/external/tiff-load.c:39 operations/external/webp-load.c:31
 msgid "URI for file to load"
 msgstr "URI do arquivo a carregar"
 
-#: operations/external/jp2-load.c:128
+#: operations/external/jp2-load.c:129
 msgid "Unknown JPEG 2000 image format"
 msgstr "Formato de imagem JPEG 2000 desconhecido"
 
-#: operations/external/jp2-load.c:135
+#: operations/external/jp2-load.c:136
 msgid "Unable to open JPEG 2000 image"
 msgstr "Não foi possível abrir imagem JPEG 2000"
 
-#: operations/external/jp2-load.c:142
+#: operations/external/jp2-load.c:143
 msgid "Unable to create output color profile"
 msgstr "Não foi possível criar perfil de cor de saída"
 
-#: operations/external/jp2-load.c:150
+#: operations/external/jp2-load.c:151
 msgid "Unable to convert image to sRGB color space"
 msgstr "Não foi possível converter imagem para espaço de cor sRGB"
 
-#: operations/external/jp2-load.c:157
+#: operations/external/jp2-load.c:158
 #, c-format
 msgid "Unsupported non-RGB JPEG 2000 file with %d components"
 msgstr "Não há suporte a arquivos não-RGB JPEG 2000 com %d componentes"
 
-#: operations/external/jp2-load.c:169
+#: operations/external/jp2-load.c:170
 #, c-format
 msgid "Unsupported JPEG 2000 file with depth %d"
 msgstr "Arquivo JPEG 2000 com profundidade %d não suportado"
 
-#: operations/external/jp2-load.c:195
+#: operations/external/jp2-load.c:196
 msgid "Components of JPEG 2000 input don't match"
 msgstr "Componentes da entrada JPEG 2000 não correspondem"
 
-#: operations/external/jp2-load.c:257
+#: operations/external/jp2-load.c:258
 msgid "could not create a new Jasper stream"
 msgstr "não foi possível criar um novo fluxo Jasper"
 
-#: operations/external/jp2-load.c:277 operations/external/jp2-load.c:279
+#: operations/external/jp2-load.c:278 operations/external/jp2-load.c:280
 #, c-format
 msgid "failed to open JPEG 2000 from %s"
 msgstr "falha ao abrir imagem JPEG 2000 em %s"
 
-#: operations/external/jp2-load.c:293
+#: operations/external/jp2-load.c:294
 msgid "could not query JPEG 2000 file"
 msgstr "não foi possível ler arquivo JPEG 2000"
 
-#: operations/external/jp2-load.c:349
+#: operations/external/jp2-load.c:350
 msgid "One or more of R, G, B components are missing"
 msgstr "Um ou mais dos componentes R, G, B estão faltando"
 
-#: operations/external/jp2-load.c:357
+#: operations/external/jp2-load.c:358
 msgid "One or more of R, G, B components have signed data"
 msgstr "Um ou mais dos componentes R, G, B têm dados assinados"
 
-#: operations/external/jp2-load.c:390
+#: operations/external/jp2-load.c:391
 #, c-format
 msgid "Error reading row %d component %d"
 msgstr "Erro ao ler linha %d componente %d"
 
-#: operations/external/jp2-load.c:525
+#: operations/external/jp2-load.c:526
 msgid "JPEG 2000 File Loader"
 msgstr "Carregador de imagem JPEG 2000"
 
-#: operations/external/jp2-load.c:527
+#: operations/external/jp2-load.c:528
 msgid "JPEG 2000 image loader using jasper."
 msgstr "Carregador de imagem JPEG 2000 usando Jasper."
 
-#: operations/external/jpg-load.c:27
+#: operations/external/jpg-load.c:37
 msgid "URI of file to load"
 msgstr "URI do arquivo a carregar"
 
-#: operations/external/jpg-load.c:390
+#: operations/external/jpg-load.c:397
 msgid "JPEG File Loader"
 msgstr "Carregador de imagem JPEG"
 
-#: operations/external/jpg-load.c:392
+#: operations/external/jpg-load.c:399
 msgid "JPEG image loader using libjpeg"
 msgstr "Carregador de imagem JPEG usando libjpeg"
 
-#: operations/external/jpg-save.c:26 operations/external/npy-save.c:32
-#: operations/external/tiff-save.c:26 operations/external/webp-save.c:26
+#: operations/external/jpg-save.c:32 operations/external/npy-save.c:36
+#: operations/external/tiff-save.c:32 operations/external/webp-save.c:29
 msgid "Target path and filename, use '-' for stdout"
 msgstr "Caminho e nome do arquivo de destino, use '-' para a saída padrão"
 
-#: operations/external/jpg-save.c:29
+#: operations/external/jpg-save.c:35
 msgid "JPEG compression quality (between 1 and 100)"
 msgstr "Qualidade de compressão JPEG (entre 1 e 100)"
 
-#: operations/external/jpg-save.c:32
+#: operations/external/jpg-save.c:38
 msgid "Smoothing"
 msgstr "Suavização"
 
-#: operations/external/jpg-save.c:33
+#: operations/external/jpg-save.c:39
 msgid "Smoothing factor from 1 to 100; 0 disables smoothing"
 msgstr "Fator de suavização de 1 a 100; 0 desabilita a suavização"
 
-#: operations/external/jpg-save.c:36
+#: operations/external/jpg-save.c:42
 msgid "Optimize"
 msgstr "Otimizar"
 
-#: operations/external/jpg-save.c:37
+#: operations/external/jpg-save.c:43
 msgid "Use optimized huffman tables"
 msgstr "Usa tabelas de huffman otimizadas"
 
-#: operations/external/jpg-save.c:38
+#: operations/external/jpg-save.c:44
 msgid "Progressive"
 msgstr "Progressivo"
 
-#: operations/external/jpg-save.c:39
+#: operations/external/jpg-save.c:45
 msgid "Create progressive JPEG images"
 msgstr "Cria imagens JPEG progressivas"
 
-#: operations/external/jpg-save.c:41
+#: operations/external/jpg-save.c:47
 msgid "Grayscale"
 msgstr "Escala de cinza"
 
-#: operations/external/jpg-save.c:42
+#: operations/external/jpg-save.c:48
 msgid "Create a grayscale (monochrome) image"
 msgstr "Cria uma imagem em escala de cinza (monocromático)"
 
-#: operations/external/jpg-save.c:521
+#: operations/external/jpg-save.c:524
 msgid "JPEG File Saver"
 msgstr "Gravador de arquivo JPEG"
 
-#: operations/external/jpg-save.c:523
+#: operations/external/jpg-save.c:526
 msgid "JPEG image saver, using libjpeg"
 msgstr "Grava arquivo JPEG usando libjpeg"
 
@@ -8743,12 +8735,12 @@ msgstr "Amostrador usado internamente"
 msgid "Performs n-point image deformation"
 msgstr "Executa deformação de imagem de múltiplos pontos"
 
-#: operations/external/npy-save.c:215
+#: operations/external/npy-save.c:217
 msgid "NumPy File Saver"
 msgstr "Gravador de arquivo NumPy"
 
 # File saver = Gravador de arquivo
-#: operations/external/npy-save.c:217
+#: operations/external/npy-save.c:219
 msgid "NumPy (Numerical Python) image saver"
 msgstr "Gravador de imagens NumPy (Numerical Python)"
 
@@ -8897,52 +8889,52 @@ msgstr "Fonte do GdkPixbuf"
 msgid "Uses the GdkPixbuf located at the memory location in <em>pixbuf</em>."
 msgstr "Usa o GdkPixbuf localizado no local de memória em <em>pixbuf</em>."
 
-#: operations/external/png-load.c:35
+#: operations/external/png-load.c:44
 msgid "URI for file to load."
 msgstr "URI do arquivo a carregar."
 
-#: operations/external/png-load.c:680
+#: operations/external/png-load.c:696
 msgid "PNG File Loader"
 msgstr "Carregador de arquivo PNG"
 
-#: operations/external/png-load.c:682
+#: operations/external/png-load.c:698
 msgid "PNG image loader."
 msgstr "Carregador de imagem PNG."
 
-#: operations/external/png-save.c:28
+#: operations/external/png-save.c:36
 msgid "Compression"
 msgstr "Compressão"
 
-#: operations/external/png-save.c:29
+#: operations/external/png-save.c:37
 msgid "PNG compression level from 1 to 9"
 msgstr "Nível de compressão do PNG de 1 a 9"
 
-#: operations/external/png-save.c:31 operations/external/ppm-save.c:29
-#: operations/external/tiff-save.c:27
+#: operations/external/png-save.c:39 operations/external/ppm-save.c:29
+#: operations/external/tiff-save.c:33
 msgid "Bitdepth"
 msgstr "Profundidade de bits"
 
-#: operations/external/png-save.c:32 operations/external/ppm-save.c:30
+#: operations/external/png-save.c:40 operations/external/ppm-save.c:30
 msgid "8 and 16 are the currently accepted values."
 msgstr "8 e 16 são os valores atualmente aceitos."
 
-#: operations/external/png-save.c:434
+#: operations/external/png-save.c:455
 msgid "PNG File Saver"
 msgstr "Gravador de arquivo PNG"
 
-#: operations/external/png-save.c:436
+#: operations/external/png-save.c:457
 msgid "PNG image saver, using libpng"
 msgstr "Gravador de imagem PNG, usando libpng"
 
-#: operations/external/ppm-load.c:28
+#: operations/external/ppm-load.c:34
 msgid "URI of image to load."
 msgstr "URI da imagem a carregar."
 
-#: operations/external/ppm-load.c:473
+#: operations/external/ppm-load.c:484
 msgid "PPM File Loader"
 msgstr "Carregador de arquivo PPM"
 
-#: operations/external/ppm-load.c:475
+#: operations/external/ppm-load.c:486
 msgid "PPM image loader."
 msgstr "Carregador de imagem PPM."
 
@@ -9030,6 +9022,14 @@ msgstr ""
 "Exibe o buffer de entrada em uma janela SDL2 (restrita a uma operação de "
 "exibição por processo, devido a questões de implementação do SDL2)."
 
+#: operations/external/sdl3-display.c:207
+msgid "SDL3 Display"
+msgstr "Mostrador SDL3"
+
+#: operations/external/sdl3-display.c:210
+msgid "Displays the input buffer in an SDL3 window."
+msgstr "Mostra o buffer de entrada em uma janela SDL3."
+
 #: operations/external/sdl-display.c:27
 msgid "Icon title"
 msgstr "Título do ícone"
@@ -9050,22 +9050,22 @@ msgstr ""
 "Exibe o buffer de entrada em uma janela SDL (restrita a uma operação de "
 "exibição por processo, devido a questões de implementação do SDL)."
 
-#: operations/external/svg-load.c:31 operations/external/v4l.c:29
+#: operations/external/svg-load.c:35 operations/external/v4l.c:29
 #: operations/workshop/external/v4l2.c:27
 msgid "Width for rendered image"
 msgstr "Largura para imagem renderizada"
 
-#: operations/external/svg-load.c:33 operations/external/v4l.c:32
+#: operations/external/svg-load.c:37 operations/external/v4l.c:32
 #: operations/workshop/external/v4l2.c:29
 msgid "Height for rendered image"
 msgstr "Altura para imagem renderizada"
 
-#: operations/external/svg-load.c:308
+#: operations/external/svg-load.c:309
 msgid "SVG File Loader"
 msgstr "Carregador de arquivo SVG"
 
 #. not hidden because it has extra API
-#: operations/external/svg-load.c:310
+#: operations/external/svg-load.c:311
 msgid "Load an SVG file using librsvg"
 msgstr "Carregar um arquivo SVG utilizando librsvg"
 
@@ -9151,46 +9151,46 @@ msgstr "Renderizar texto"
 msgid "Display a string of text using pango and cairo."
 msgstr "Exibe uma string de texto usando pango e cairo."
 
-#: operations/external/tiff-load.c:34
+#: operations/external/tiff-load.c:41
 msgid "Directory"
 msgstr "Diretório"
 
-#: operations/external/tiff-load.c:35
+#: operations/external/tiff-load.c:42
 msgid "Image file directory (subfile)"
 msgstr "Diretório do arquivo de imagem (subarquivo)"
 
-#: operations/external/tiff-load.c:40 operations/external/tiff-save.c:35
+#: operations/external/tiff-load.c:47 operations/external/tiff-save.c:41
 msgid "Object to receive image metadata"
 msgstr "Objeto para receber os metadados de imagem"
 
-#: operations/external/tiff-load.c:1036
+#: operations/external/tiff-load.c:1039
 msgid "TIFF File Loader"
 msgstr "Carregador de arquivo TIFF"
 
-#: operations/external/tiff-load.c:1038
+#: operations/external/tiff-load.c:1041
 msgid "TIFF image loader using libtiff"
 msgstr "Carregador de imagem TIFF usando libtiff"
 
-#: operations/external/tiff-save.c:28
+#: operations/external/tiff-save.c:34
 msgid "-1, 8, 16, 32 and 64 are the currently accepted values, -1 means auto"
 msgstr ""
 "-1, 8, 16, 32 e 64 são os valores atualmente aceitos, -1 significa automático"
 
-#: operations/external/tiff-save.c:30
+#: operations/external/tiff-save.c:36
 msgid "use floating point"
 msgstr "usar ponto flutuante"
 
-#: operations/external/tiff-save.c:31
+#: operations/external/tiff-save.c:37
 msgid "floating point -1 means auto, 0 means integer, 1 means float."
 msgstr ""
 "O ponto flutuante -1 significa automático, 0 significa inteiro e 1 significa "
 "flutuante."
 
-#: operations/external/tiff-save.c:825
+#: operations/external/tiff-save.c:828
 msgid "TIFF File Saver"
 msgstr "Gravador de imagem TIFF"
 
-#: operations/external/tiff-save.c:827
+#: operations/external/tiff-save.c:830
 msgid "TIFF image saver using libtiff"
 msgstr "Gravador de imagem TIFF usando libtiff"
 
@@ -9280,23 +9280,23 @@ msgstr "Contorno do vetor"
 msgid "Renders a vector stroke"
 msgstr "Renderiza um contorno de vetor"
 
-#: operations/external/webp-load.c:346
+#: operations/external/webp-load.c:347
 msgid "WebP File Loader"
 msgstr "Carregador de arquivo WebP"
 
-#: operations/external/webp-load.c:348
+#: operations/external/webp-load.c:349
 msgid "WebP image loader."
 msgstr "Carregador de imagem WebP."
 
-#: operations/external/webp-save.c:29
+#: operations/external/webp-save.c:32
 msgid "WebP compression quality"
 msgstr "Qualidade de compressão WebP"
 
-#: operations/external/webp-save.c:192
+#: operations/external/webp-save.c:193
 msgid "WebP File Saver"
 msgstr "Gravador de arquivo WebP"
 
-#: operations/external/webp-save.c:194
+#: operations/external/webp-save.c:195
 msgid "WebP image saver"
 msgstr "Gravador de imagem WebP"
 
@@ -9860,11 +9860,11 @@ msgstr "Suavidade"
 msgid "Level of smoothness"
 msgstr "Nível de suavidade"
 
-#: operations/workshop/bilateral-filter-fast.c:505
+#: operations/workshop/bilateral-filter-fast.c:506
 msgid "Bilateral Box Filter"
 msgstr "Filtro de caixa bilateral"
 
-#: operations/workshop/bilateral-filter-fast.c:508
+#: operations/workshop/bilateral-filter-fast.c:509
 msgid ""
 "A fast approximation of bilateral filter, using a box-filter instead of a "
 "gaussian blur."
@@ -10021,7 +10021,7 @@ msgstr "Subtrair"
 
 #: operations/workshop/external/paint-select.cc:37
 msgid "Either to add to or subtract from the mask"
-msgstr "Se deve-se adicionar ou subtrair da máscara"
+msgstr "Se deve adicionar ou subtrair da máscara"
 
 #: operations/workshop/external/paint-select.cc:39
 msgid "Use local region"
@@ -10247,15 +10247,12 @@ msgid "EPITROCHOID"
 msgstr "EPITROCOIDE"
 
 #: operations/workshop/external/spyrograph.c:31
-msgid "Curve Type"
-msgstr "Tipo de curva"
-
 #: operations/workshop/external/spyrograph.c:34
 msgid "Curve type"
 msgstr "Tipo de curva"
 
 #: operations/workshop/external/spyrograph.c:36
-msgid "Fixed Gear Teeth"
+msgid "Fixed gear teeth"
 msgstr "Dentes da engrenagem fixa"
 
 #: operations/workshop/external/spyrograph.c:37
@@ -10263,7 +10260,7 @@ msgid "Number of teeth in fixed gear."
 msgstr "Quantidade de dentes na engrenagem fixa."
 
 #: operations/workshop/external/spyrograph.c:40
-msgid "Moving Gear Teeth"
+msgid "Moving gear teeth"
 msgstr "Dentes da engrenagem móvel"
 
 #: operations/workshop/external/spyrograph.c:41
@@ -10277,7 +10274,7 @@ msgstr ""
 "dentes das engrenagens."
 
 #: operations/workshop/external/spyrograph.c:46
-msgid "Hole Percent"
+msgid "Hole percent"
 msgstr "Porcentagem do buraco"
 
 #: operations/workshop/external/spyrograph.c:47
@@ -10316,11 +10313,11 @@ msgstr "Renderiza um padrão espirográfico"
 msgid "video device path"
 msgstr "caminho do dispositivo de vídeo"
 
-#: operations/workshop/external/v4l2.c:774
+#: operations/workshop/external/v4l2.c:773
 msgid "Video4Linux2 Frame Source"
 msgstr "Fonte de quadros Video4Linux2"
 
-#: operations/workshop/external/v4l2.c:776
+#: operations/workshop/external/v4l2.c:775
 msgid "Video4Linux2 input, webcams framegrabbers and similar devices."
 msgstr ""
 "Entrada Video4Linux2, capturadores de quadros, webcams e dispositivos "
@@ -10448,7 +10445,7 @@ msgstr "Imagem integral"
 msgid "Compute integral and squared integral image"
 msgstr "Calcula imagem integral e integral quadrada"
 
-#: operations/workshop/rawbayer-load.c:156
+#: operations/workshop/rawbayer-load.c:167
 msgid ""
 "Raw image loader, wrapping dcraw with pipes, provides the raw bayer grid as "
 "grayscale, if the fileformat is .rawbayer it will use this loader instead of "
@@ -10510,13 +10507,27 @@ msgstr "Matiz-saturação seletiva"
 msgid "Selective adjust Hue, Saturation and Lightness"
 msgstr "Ajuste seletivo de matiz, saturação e brilho"
 
+#: operations/workshop/sharpen.c:10
+msgid "Controls the amount of sharpness applied to an image"
+msgstr "Controla a quantidade de nitidez aplicada a uma imagem"
+
+#: operations/workshop/sharpen.c:132 operations/workshop/sharpen.c:139
+msgid "Sharpen"
+msgstr "Aguçar"
+
+#: operations/workshop/sharpen.c:134
+msgid ""
+"Sharpens the image by enhancing edge contrast using a standard 3x3 "
+"convolution kernel."
+msgstr ""
+"Realça a nitidez de uma imagem ao aumentar contraste das bordas usando uma "
+"matriz de convolução 3x3 padrão."
+
 #: operations/workshop/shuffle-search.c:32
 msgid "How many times to run optimization"
-msgstr ""
+msgstr "Quantas vezes executar a otimização"
 
 #: operations/workshop/shuffle-search.c:38
-#, fuzzy
-#| msgid "Color Enhance"
 msgid "Chance"
 msgstr "Chance"
 
@@ -10533,8 +10544,6 @@ msgid "Only used if no aux image is provided"
 msgstr "Utilizado apenas se nenhuma imagem auxiliar for fornecida"
 
 #: operations/workshop/shuffle-search.c:53
-#, fuzzy
-#| msgid "Center X"
 msgid "Center bias"
 msgstr "Viés central"
 
@@ -10549,6 +10558,60 @@ msgid ""
 msgstr ""
 "Embaralha pixels e quantização com vizinhos para otimizar a reticulação, "
 "através de embaralhamento de pixels vizinhos."
+
+#~ msgid "Std. Dev."
+#~ msgstr "Desv. Pad."
+
+#~ msgid "X Scale"
+#~ msgstr "Escala X"
+
+#~ msgid "Y Scale"
+#~ msgstr "Escala Y"
+
+#~ msgid "X Offset"
+#~ msgstr "Deslocamento X"
+
+#~ msgid "Y Offset"
+#~ msgstr "Deslocamento Y"
+
+#~ msgid "X Period"
+#~ msgstr "Período X"
+
+#~ msgid "Y Period"
+#~ msgstr "Período Y"
+
+#~ msgid "X Amplitude"
+#~ msgstr "Amplitude X"
+
+#~ msgid "Y Amplitude"
+#~ msgstr "Amplitude Y"
+
+#~ msgid "X Phase"
+#~ msgstr "Fase X"
+
+#~ msgid "Y Phase"
+#~ msgstr "Fase Y"
+
+#~ msgid "Background Color"
+#~ msgstr "Cor de fundo"
+
+#~ msgid "X Size"
+#~ msgstr "Tamanho X"
+
+#~ msgid "Y Size"
+#~ msgstr "Tamanho Y"
+
+#~ msgid "Mask Radius"
+#~ msgstr "Raio da máscara"
+
+#~ msgid "Percent Black"
+#~ msgstr "Percentagem preto"
+
+#~ msgid "Tile Height"
+#~ msgstr "Altura do bloco"
+
+#~ msgid "Curve Type"
+#~ msgstr "Tipo de curva"
 
 #~ msgid "Object to supply image metadata"
 #~ msgstr "Objeto para suprir metadados de imagem"
